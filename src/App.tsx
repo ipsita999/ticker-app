@@ -2,7 +2,7 @@ import { QuoteCard } from "./components/QuoteCard";
 
 
 const WATCHLIST = [
-  {symbol: 'APPL', name: 'Apple Inc'},
+  {symbol: 'AAPL', name: 'Apple Inc'},
   {symbol: 'MSFT', name: 'Microsoft'},
   {symbol:'NVDA', name: 'NVIDIA Corp'},
   {symbol: 'SBUX', name: 'Starbucks'},

@@ -18,6 +18,12 @@ export function QuoteCard({ symbol, name} : QuoteCardProps) {
     }
     
     const {price, changePercent} = quote.data;
+    
+    // Finnhub returns nulls/zeros for symbols it doesn't recognize
+    if (changePercent == null || price == null) {
+    return <div className="card">No data for {symbol}</div>;
+    }
+
     const up = isPositive(changePercent);
 
     return (
