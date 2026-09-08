@@ -18,7 +18,7 @@ export function useQuote(symbol: string): QuoteState {
             try {
                 const key = import.meta.env.VITE_FINNHUB_KEY;
                 const res = await fetch(
-                    `https://finnhub.io/api/v1/quote?symbol=${symbol}&token=${key}`,
+                    `/finnhub/api/v1/quote?symbol=${symbol}&token=${key}`,
                     {signal: controller.signal}
                 );
 

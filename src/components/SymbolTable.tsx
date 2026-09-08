@@ -1,0 +1,79 @@
+import { useState, useMemo, useRef, useDeferredValue }  from 'react';
+import { useSymbols } from '../hooks/useSymbols';
+import {useDebounced} from '../hooks/useDebounced';
+import {useVirtualizer} from '@tanstack/react-virtual';
+
+
+
+export function SymbolTable() { 
+    const state = useSymbols();
+    const [query, setQuery] = useState('');
+    const parentRef = useRef<HTMLDivElement>(null);
+
+
+const debouncedQuery = useDebounced(query, 300);
+const deferredQuery = useDeferredValue(debouncedQuery);
+
+const symbols = state.status === 'success' ? state.data : [];
+
+const filtered = useMemo(
+    () => 
+        symbols.filter((s) =>
+        s.symbol.toLowerCase().includes(debouncedQuery.toLowerCase())
+),
+[symbols, deferredQuery]
+);
+
+const virtualizer = useVirtualizer({
+    count: filtered.length,
+    getScrollElement: () => parentRef.current,
+    estimateSize: () => 40,
+    overscan: 8,
+});
+
+if (state.status === 'loading') return <div>Loading symbols...</div>;
+if (state.status === 'error') return <div>{state.message}</div>;
+
+return (
+    <div>
+        <input 
+        type="text"
+        placeholder='Search symbols..'
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        />
+        <p>{filtered.length} symbols</p>
+        <div ref={parentRef} style={{height: 600, overflow: 'auto'}}>
+            <div
+            style={{height: virtualizer.getTotalSize(),
+                position: 'relative',
+            }}
+            >
+                {virtualizer.getVirtualItems().map((virtualRow) => {
+                    const s = filtered[virtualRow.index];
+                    return (
+                         <div
+                key={s.symbol}
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  height: virtualRow.size,
+                  transform: `translateY(${virtualRow.start}px)`,
+                  display: 'flex',
+                  gap: '16px',
+                }}
+              >
+                <span style={{ width: 80 }}>{s.symbol}</span>
+                <span>{s.description}</span>
+              </div>
+                    )
+                })}
+            </div>
+        </div>
+    </div>
+)
+
+}
+

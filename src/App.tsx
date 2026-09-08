@@ -1,8 +1,9 @@
-import { Landing } from "./components/Landing";
+// import { Landing } from "./components/Landing";
+import { SymbolTable } from "./components/SymbolTable";
 
 function App() {
   return (
-    <Landing onQuerySelect={(query) => console.log('clicked:', query)} />
+    <SymbolTable />
   )
 }
 

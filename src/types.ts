@@ -16,3 +16,9 @@ export interface Quote {
     change: number;
     changePercent: number;
 }
+
+
+export interface StockSymbol {
+    symbol: string;
+    description: string;
+}
