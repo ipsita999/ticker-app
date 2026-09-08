@@ -1,14 +1,16 @@
-import { useState, useMemo, useRef, useDeferredValue }  from 'react';
+import { useMemo, useRef, useDeferredValue } from 'react';
+import { useVirtualizer } from '@tanstack/react-virtual';
 import { useSymbols } from '../hooks/useSymbols';
-import {useDebounced} from '../hooks/useDebounced';
-import {useVirtualizer} from '@tanstack/react-virtual';
+import { useDebounced } from '../hooks/useDebounced';
+import { useUrlState } from '../hooks/useUrlState';
 
 
 
 export function SymbolTable() { 
-    const state = useSymbols();
-    const [query, setQuery] = useState('');
-    const parentRef = useRef<HTMLDivElement>(null);
+const state = useSymbols();
+const [urlState, setUrlState] = useUrlState({ q: '' });
+const query = urlState.q;    
+const parentRef = useRef<HTMLDivElement>(null);
 
 
 const debouncedQuery = useDebounced(query, 300);
@@ -40,7 +42,7 @@ return (
         type="text"
         placeholder='Search symbols..'
         value={query}
-        onChange={(e) => setQuery(e.target.value)}
+        onChange={(e) => setUrlState({ q: e.target.value })}
         />
         <p>{filtered.length} symbols</p>
         <div ref={parentRef} style={{height: 600, overflow: 'auto'}}>

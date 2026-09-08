@@ -138,7 +138,9 @@ loading renders. Worked by luck until adding `useVirtualizer` would have broken 
 Fixed by running all hooks first with a safe `symbols = success ? data : []`
 fallback, returns after.
 
----
+## Phase 4 — URL as state
+
+Moved the search query into the URL via a generic useUrlState hook so views are shareable and survive refresh. Used replaceState not pushState so the back button doesn't step through every keystroke, and lazy initial state so the URL is parsed once on mount rather than every render.
 
 ## Open TODOs / deferred
 
