@@ -142,6 +142,10 @@ fallback, returns after.
 
 Moved the search query into the URL via a generic useUrlState hook so views are shareable and survive refresh. Used replaceState not pushState so the back button doesn't step through every keystroke, and lazy initial state so the URL is parsed once on mount rather than every render.
 
+## Phase 5 — Accessibility.
+
+Added <main> landmark, made the virtualized scroll container keyboard-focusable (tabIndex={0}, role="grid", aria-label), and used aria-rowcount/aria-rowindex so screen readers know the list is 30,997 items, not the ~20 in the DOM. Lighthouse 100, axe 0 issues. The hard part: virtualization and screen readers conflict because SR can only perceive what's in the DOM — ARIA declares the true structure separately.
+
 ## Open TODOs / deferred
 
 - **Scroll affordance:** the virtualized list is scrollable but gives no visual cue

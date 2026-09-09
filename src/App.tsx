@@ -3,7 +3,9 @@ import { SymbolTable } from "./components/SymbolTable";
 
 function App() {
   return (
-    <SymbolTable />
+    <main>
+          <SymbolTable />
+    </main>
   )
 }
 

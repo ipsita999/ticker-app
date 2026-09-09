@@ -45,7 +45,14 @@ return (
         onChange={(e) => setUrlState({ q: e.target.value })}
         />
         <p>{filtered.length} symbols</p>
-        <div ref={parentRef} style={{height: 600, overflow: 'auto'}}>
+        <div
+            ref={parentRef}
+            tabIndex={0}
+            role="group"
+            aria-label="Stock symbols, scrollable list"
+            aria-rowcount={filtered.length}
+            style={{ height: 600, overflow: 'auto' }}
+        >
             <div
             style={{height: virtualizer.getTotalSize(),
                 position: 'relative',
@@ -55,18 +62,20 @@ return (
                     const s = filtered[virtualRow.index];
                     return (
                          <div
-                key={s.symbol}
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  width: '100%',
-                  height: virtualRow.size,
-                  transform: `translateY(${virtualRow.start}px)`,
-                  display: 'flex',
-                  gap: '16px',
-                }}
-              >
+                            key={s.symbol}
+                            role="row"
+                            aria-rowindex={virtualRow.index + 1}
+                            style={{
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            width: '100%',
+                            height: virtualRow.size,
+                            transform: `translateY(${virtualRow.start}px)`,
+                            display: 'flex',
+                            gap: '16px',
+                            }}
+                        >
                 <span style={{ width: 80 }}>{s.symbol}</span>
                 <span>{s.description}</span>
               </div>
