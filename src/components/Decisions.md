@@ -146,6 +146,10 @@ Moved the search query into the URL via a generic useUrlState hook so views are 
 
 Added <main> landmark, made the virtualized scroll container keyboard-focusable (tabIndex={0}, role="grid", aria-label), and used aria-rowcount/aria-rowindex so screen readers know the list is 30,997 items, not the ~20 in the DOM. Lighthouse 100, axe 0 issues. The hard part: virtualization and screen readers conflict because SR can only perceive what's in the DOM — ARIA declares the true structure separately.
 
+## Phase 6 — Testing.
+
+Vitest + React Testing Library. Unit-tested pure functions (format, movers) and a component (QuoteCard) with the fetch hook mocked via vi.mock. Query by visible text, not implementation. The mutation-guard test on sortByAbsoluteChange locks in the no-mutate contract. 10 tests, 3 files.
+
 ## Open TODOs / deferred
 
 - **Scroll affordance:** the virtualized list is scrollable but gives no visual cue
