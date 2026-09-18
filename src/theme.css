@@ -1,0 +1,210 @@
+:root {
+  /* ---- Light mode (default) ---- */
+  --paper: #F7F1E6;        /* warm cream hero panel */
+  --surface: #FFFFFF;      /* content panel */
+  --ink: #241E1A;          /* near-black text + borders */
+  --ink-soft: #8A7E6F;     /* muted secondary text */
+  --ink-faint: #A99E8E;    /* faint tertiary text */
+  --accent: #A65A5A;       /* rusty mauve */
+  --line: #EDE4D5;         /* hairline dividers */
+  --chip-border: #D8CDBB;
+  --hover: #F7F1E6;        /* row hover */
+
+  --up: #3E7A45;           /* gains */
+  --down: #B5533F;         /* losses */
+
+  --radius: 10px;
+  --radius-sm: 8px;
+  --radius-row: 6px;
+
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #181513;
+    --surface: #121010;
+    --ink: #EDE6DF;
+    --ink-soft: #9A8D7F;
+    --ink-faint: #7A6E62;
+    --accent: #D98C8C;
+    --line: #2A2420;
+    --chip-border: #3A322C;
+    --hover: #181513;
+
+    --up: #5FC98D;
+    --down: #E88A6E;
+  }
+}
+
+/* ---- base resets ---- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* tabular figures for all prices/percentages */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.app-shell {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.search-input {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 13px 15px;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: var(--ink-faint);
+}
+
+.search-input:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+
+.symbol-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.symbol-row:hover {
+  background: var(--hover);
+}
+
+.symbol-ticker {
+  width: 90px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.symbol-name {
+  flex: 1;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.results-count {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 16px 0 8px;
+}
+
+/* ---- Layout shell ---- */
+.layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+
+/* ---- Sidebar ---- */
+.sidebar {
+  background: var(--paper);
+  border-right: 1.5px solid var(--ink);
+  padding: 1.8rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.wordmark {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.wordmark-dot { color: var(--accent); }
+
+.wordmark-tag {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 5px;
+}
+
+.sidebar-nav {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nav-item {
+  font-size: 13.5px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.nav-item-active {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.nav-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+.nav-soon { font-size: 10px; color: var(--ink-faint); margin-left: auto; }
+
+.sidebar-footer {
+  font-size: 10.5px;
+  color: var(--ink-faint);
+  line-height: 1.5;
+}
+
+/* ---- Content region ---- */
+.content {
+  padding: 1.8rem 2rem;
+  max-width: 760px;
+}
+
+.content-h1 {
+  font-family: var(--font-serif);
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+
+.content-sub {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0 0 16px;
+}

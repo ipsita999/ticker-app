@@ -150,6 +150,10 @@ Added <main> landmark, made the virtualized scroll container keyboard-focusable 
 
 Vitest + React Testing Library. Unit-tested pure functions (format, movers) and a component (QuoteCard) with the fetch hook mocked via vi.mock. Query by visible text, not implementation. The mutation-guard test on sortByAbsoluteChange locks in the no-mutate contract. 10 tests, 3 files.
 
+## Phase & — LLM natural-language filtering.
+
+ Serverless function (api/interpret.ts) calls Claude Haiku to translate plain-English queries into structured filters. Cost controls: hard $5 provider cap, Haiku (cheapest), low max_tokens, input-length guard, submit-only (not per-keystroke). Output validated with Zod — strips markdown fences, JSON.parse in try/catch, safeParse against schema, falls back to manual search on any failure. Interpreted filter shown transparently as editable chips. KNOWN GAP: symbol dataset lacks sector/price fields, so filters interpret but don't yet execute — next step is richer market data.
+
 ## Open TODOs / deferred
 
 - **Scroll affordance:** the virtualized list is scrollable but gives no visual cue
