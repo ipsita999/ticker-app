@@ -1,0 +1,137 @@
+[
+  {
+    "symbol": "AAPL",
+    "name": "Apple Inc",
+    "sector": "Technology",
+    "marketCap": 4905541.618359874,
+    "price": 336.13,
+    "changePercent": -0.2582,
+    "lastUpdated": "2026-09-19T02:44:51.204Z"
+  },
+  {
+    "symbol": "MSFT",
+    "name": "Microsoft Corp",
+    "sector": "Technology",
+    "marketCap": 3666585.8126266818,
+    "price": 493.78,
+    "changePercent": -0.7976,
+    "lastUpdated": "2026-09-19T02:44:53.558Z"
+  },
+  {
+    "symbol": "NVDA",
+    "name": "NVIDIA Corp",
+    "sector": "Semiconductors",
+    "marketCap": 5356706.910564041,
+    "price": 222.27,
+    "changePercent": 1.3358,
+    "lastUpdated": "2026-09-19T02:44:55.838Z"
+  },
+  {
+    "symbol": "AMZN",
+    "name": "Amazon.com Inc",
+    "sector": "Retail",
+    "marketCap": 2736595.8665000596,
+    "price": 253.71,
+    "changePercent": 1.0032,
+    "lastUpdated": "2026-09-19T02:44:58.113Z"
+  },
+  {
+    "symbol": "GOOGL",
+    "name": "Alphabet Inc",
+    "sector": "Media",
+    "marketCap": 4274874.2,
+    "price": 349.54,
+    "changePercent": 0.6363,
+    "lastUpdated": "2026-09-19T02:45:00.484Z"
+  },
+  {
+    "symbol": "META",
+    "name": "Meta Platforms Inc",
+    "sector": "Media",
+    "marketCap": 1696002.2026214213,
+    "price": 665.75,
+    "changePercent": -2.427,
+    "lastUpdated": "2026-09-19T02:46:08.660Z"
+  },
+  {
+    "symbol": "TSLA",
+    "name": "Tesla Inc",
+    "sector": "Automobiles",
+    "marketCap": 1438701.7549135813,
+    "price": 364.27,
+    "changePercent": -0.527,
+    "lastUpdated": "2026-09-19T02:46:10.947Z"
+  },
+  {
+    "symbol": "BRK.B",
+    "name": "Berkshire Hathaway Inc",
+    "sector": "Financial Services",
+    "marketCap": 979834.9547293242,
+    "price": 509.77,
+    "changePercent": 0.1119,
+    "lastUpdated": "2026-09-19T02:46:13.323Z"
+  },
+  {
+    "symbol": "LLY",
+    "name": "Eli Lilly and Co",
+    "sector": "Pharmaceuticals",
+    "marketCap": 1085318.7350058232,
+    "price": 1152.93,
+    "changePercent": 0.0425,
+    "lastUpdated": "2026-09-19T02:46:15.598Z"
+  },
+  {
+    "symbol": "AVGO",
+    "name": "Broadcom Inc",
+    "sector": "Semiconductors",
+    "marketCap": 1707097.722390932,
+    "price": 357.61,
+    "changePercent": 2.9686,
+    "lastUpdated": "2026-09-19T02:46:17.966Z"
+  },
+  {
+    "symbol": "JPM",
+    "name": "JPMorgan Chase & Co",
+    "sector": "Banking",
+    "marketCap": 929487.9897848581,
+    "price": 349.67,
+    "changePercent": 0.1031,
+    "lastUpdated": "2026-09-19T02:46:20.239Z"
+  },
+  {
+    "symbol": "V",
+    "name": "Visa Inc",
+    "sector": "Financial Services",
+    "marketCap": 687614.8580466891,
+    "price": 368.29,
+    "changePercent": -0.4433,
+    "lastUpdated": "2026-09-19T02:46:22.558Z"
+  },
+  {
+    "symbol": "XOM",
+    "name": "Exxonmobil Holdings Corp",
+    "sector": "Energy",
+    "marketCap": 650632.36,
+    "price": 163.54,
+    "changePercent": 0.1654,
+    "lastUpdated": "2026-09-19T02:46:24.866Z"
+  },
+  {
+    "symbol": "UNH",
+    "name": "UnitedHealth Group Inc",
+    "sector": "Health Care",
+    "marketCap": 338303.49074564484,
+    "price": 376.9,
+    "changePercent": 0.4504,
+    "lastUpdated": "2026-09-19T02:46:27.148Z"
+  },
+  {
+    "symbol": "MA",
+    "name": "Mastercard Inc",
+    "sector": "Financial Services",
+    "marketCap": 495155.83931501873,
+    "price": 565.24,
+    "changePercent": -0.0866,
+    "lastUpdated": "2026-09-19T02:46:29.483Z"
+  }
+]
