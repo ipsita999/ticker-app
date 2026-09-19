@@ -46,15 +46,15 @@ export default async function handler(req: any, res: any) {
 
                 // Keep this list in sync with src/lib/sectors.ts
                 'sector must be exactly one of: technology, communication, financials, healthcare, ' +
-                'consumer, staples, industrials, energy, utilities, materials, realEstate.\n' +
+                'consumer = retail, cars, auto parts, restaurants, hotels, travel, apparel, leisure products. ' +
                 'Guide: technology = software, hardware, chips. ' +
                 'communication = media, streaming, telecom, internet platforms like Google and Meta. ' +
                 'financials = banks, payments, insurance, brokers. ' +
                 'healthcare = pharma, biotech, medical devices, health insurers. ' +
                 'consumer = retail, cars, restaurants, hotels, travel, apparel. ' +
                 'staples = food, drinks, household products, tobacco. ' +
-                'industrials = aerospace, defense, machinery, railroads, transport. ' +
-                'materials = chemicals, metals, mining. realEstate = property, REITs.\n\n' +
+                'industrials = aerospace, defense, machinery, construction, railroads, airlines, shipping, logistics. ' +
+                'materials = chemicals, metals, mining, packaging, paper. realEstate = property, REITs.\n\n' +
 
                 'threshold is a percent as a positive number ("down 5%" → 5). ' +
                 '"Falling", "dropped", "losing" mean down; "rising", "gaining" mean up. ' +
@@ -80,3 +80,5 @@ export default async function handler(req: any, res: any) {
     }
 
 }
+
+

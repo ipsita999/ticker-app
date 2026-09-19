@@ -1,36 +1,31 @@
-const TABS = [
-  { id: 'watchlist', label: 'Watchlist', active: true },
-  { id: 'movers', label: 'Biggest movers', active: false },
-  { id: 'compare', label: 'Compare', active: false },
-  { id: 'alerts', label: 'Alerts', active: false },
-];
+import { EXAMPLE_QUERIES } from '../lib/exampleQueries';
 
-export function Sidebar() {
+type SidebarProps = {
+  onAsk: (question: string) => void;
+};
+
+export function Sidebar({ onAsk }: SidebarProps) {
   return (
     <aside className="sidebar">
-      <div>
+      <div className="brand">
         <div className="wordmark">
           What's<br />Ticking<span className="wordmark-dot">.</span>
         </div>
         <div className="wordmark-tag">Read the market in plain English</div>
-
-        <nav className="sidebar-nav">
-          {TABS.map((tab) => (
-            <div
-              key={tab.id}
-              className={tab.active ? 'nav-item nav-item-active' : 'nav-item nav-item-soon'}
-            >
-              {tab.active && <span className="nav-dot" />}
-              {tab.label}
-              {!tab.active && <span className="nav-soon">soon</span>}
-            </div>
-          ))}
-        </nav>
       </div>
 
-      <div className="sidebar-footer">
+      <nav className="try" aria-label="Example questions">
+        <h2 className="try-title">Try asking</h2>
+        {EXAMPLE_QUERIES.map((question) => (
+          <button key={question} type="button" className="try-item" onClick={() => onAsk(question)}>
+            {question}
+          </button>
+        ))}
+      </nav>
+
+      <p className="sidebar-footer">
         Informational only.<br />Not investment advice.
-      </div>
+      </p>
     </aside>
   );
 }

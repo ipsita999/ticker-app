@@ -32,4 +32,12 @@ describe('parseIntentResponse', () => {
   it('rejects invalid JSON', () => {
     expect(parseIntentResponse('not json')).toEqual({ ok: false });
   });
+  it('treats null fields as missing', () => {
+    const r = parseIntentResponse('{"intent":"rank","metric":"changePercent","direction":null,"limit":10}');
+    expect(r).toEqual({ ok: true, intent: { intent: 'rank', metric: 'changePercent', limit: 10 } });
+  });
+  it('accepts a rank with no direction (biggest movers either way)', () => {
+    const r = parseIntentResponse('{"intent":"rank","metric":"changePercent","limit":10}');
+    expect(r).toEqual({ ok: true, intent: { intent: 'rank', metric: 'changePercent', limit: 10 } });
+  });
 });

@@ -33,3 +33,7 @@ export interface Stock {
   changePercent: number;
   lastUpdated: string;   // ISO timestamp
 }
+
+// A question clicked in the sidebar. `id` changes on every click,
+// so asking the same question twice still counts as a new request.
+export type AskRequest = { text: string; id: number };

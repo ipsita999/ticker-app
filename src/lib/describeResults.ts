@@ -5,7 +5,7 @@ import { SECTORS } from './sectors';
 import { formatPrice } from './format';
 
 // "Qualcomm Inc" → "Qualcomm", "Accenture PLC" → "Accenture"
-function cleanName(name: string): string {
+export function cleanName(name: string): string {
   return name.replace(/,?\s+(Inc|Corp|Corporation|PLC|Co|Ltd|Company|Holdings)\.?$/i, '');
 }
 
@@ -78,7 +78,18 @@ export function describeRank(options: RankOptions, results: Stock[]): string {
   const top = results[0];
   const name = cleanName(top.name);
 
-  if (n === 1) return `I only track one ${kind}stock right now. ${describeLookup(top)}`;
+  if (n === 1) {
+    // Fewer results than asked for: the sector really only has one stock
+    if (options.limit > 1) return `I only track one ${kind}stock right now. ${describeLookup(top)}`;
+    // Asked for exactly one ("the most valuable company")
+    if (metric === 'marketCap') {
+      const size = direction === 'down' ? 'smallest' : 'largest';
+      return `${name} is the ${size} ${kind}company I track, at ${formatCap(top.marketCap)}.`;
+    }
+    if (direction === 'up') return `${name} is the best-performing ${kind}stock today, ${dirOf(top)} ${pctOf(top)}.`;
+    if (direction === 'down') return `${name} is the worst-performing ${kind}stock today, ${dirOf(top)} ${pctOf(top)}.`;
+    return `${name} is today's biggest ${kind}mover, ${dirOf(top)} ${pctOf(top)}.`;
+  }
 
   if (metric === 'marketCap') {
     const size = direction === 'down' ? 'smallest' : 'largest';

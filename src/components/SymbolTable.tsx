@@ -1,4 +1,4 @@
-import { useMemo, useRef, useDeferredValue, useState } from 'react';
+import { useEffect, useMemo, useRef, useDeferredValue, useState } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { useSymbols } from '../hooks/useSymbols';
 import { useDebounced } from '../hooks/useDebounced';
@@ -9,8 +9,10 @@ import { applyFilter } from '../lib/applyFilter';
 import { rankStocks } from '../lib/rankStocks';
 import { describeResults, describeRank, describeLookup } from '../lib/describeResults';
 import { fetchLiveStock } from '../lib/fetchLiveStock';
-import { formatPrice, isPositive } from '../lib/format';
-import type { StockSymbol, Stock } from '../types';
+import { formatPrice } from '../lib/format';
+import { Movers } from './Movers';
+import { Change } from './Change';
+import type { StockSymbol, Stock, AskRequest } from '../types';
 
 const WATCHLIST = [
     'AAPL', 'MSFT', 'NVDA', 'AMZN', 'GOOGL', 'META', 'TSLA', 'NFLX',
@@ -20,6 +22,22 @@ const WATCHLIST = [
 
 const STOCKS = stocksData as Stock[];
 const STOCK_BY_SYMBOL = new Map(STOCKS.map((s) => [s.symbol, s]));
+
+// Today's biggest moves each way, computed once from the dataset (no API calls).
+// The filters keep a gainer from showing up under Losers on a day when almost everything is up.
+const GAINERS = rankStocks(STOCKS, { metric: 'changePercent', direction: 'up', limit: 5 })
+    .filter((s) => s.changePercent > 0);
+const LOSERS = rankStocks(STOCKS, { metric: 'changePercent', direction: 'down', limit: 5 })
+    .filter((s) => s.changePercent < 0);
+
+// "Prices as of Sep 18, 11:05 PM": the newest timestamp in the dataset
+const newest = Math.max(...STOCKS.map((s) => Date.parse(s.lastUpdated) || 0));
+const AS_OF = newest > 0
+    ? new Date(newest).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
+    : '';
+
+const ROW_HEIGHT = 56;
+const MAX_LIST_HEIGHT = 560;
 
 const TRY_THESE =
     'Try “tech stocks that are down”, “top 5 energy stocks”, or “tell me about Nike”.';
@@ -35,7 +53,7 @@ function toRow(symbol: string, name: string): Row {
     return { symbol, name, stock: STOCK_BY_SYMBOL.get(symbol) };
 }
 
-export function SymbolTable() {
+export function SymbolTable({ asked }: { asked: AskRequest | null }) {
     const state = useSymbols();
     const [urlState, setUrlState] = useUrlState({ q: '' });
     const query = urlState.q;
@@ -44,7 +62,6 @@ export function SymbolTable() {
     const deferredQuery = useDeferredValue(debouncedQuery);
     const [answer, setAnswer] = useState<Answer | null>(null);
     const [interpreting, setInterpreting] = useState(false);
-    const [interpretError, setInterpretError] = useState(false);
     const [selected, setSelected] = useState<string | null>(null);
     const [explanation, setExplanation] = useState('');
     const [explaining, setExplaining] = useState(false);
@@ -94,9 +111,18 @@ export function SymbolTable() {
     const virtualizer = useVirtualizer({
         count: filtered.length,
         getScrollElement: () => parentRef.current,
-        estimateSize: () => 40,
+        estimateSize: () => ROW_HEIGHT,
         overscan: 8,
     });
+
+    // A question clicked in the sidebar: put it in the box and ask it.
+    // `asked` gets a new id on every click, so this runs even for a repeat question.
+    useEffect(() => {
+        if (!asked) return;
+        setUrlState({ q: asked.text });
+        handleSubmit(asked.text);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [asked]);
 
     // One company: from the dataset if we track it, otherwise fetched on demand.
     // The model suggested the ticker, so we verify it exists before using it.
@@ -121,18 +147,19 @@ export function SymbolTable() {
         explainSymbol(symbol); // open "Why X is moving" automatically
     }
 
-    async function handleSubmit() {
-        const q = query.trim();
+    // `text` is passed when the question comes from the sidebar,
+    // because the query state hasn't updated yet at that moment
+    async function handleSubmit(text?: string) {
+        const q = (text ?? query).trim();
         if (!q) return;
         setInterpreting(true);
-        setInterpretError(false);
         setAnswer(null);
         setSelected(null);
 
         const result = await callInterpret(q);
         if (!result.ok) {
             setInterpreting(false);
-            setInterpretError(true);
+            setAnswer({ text: `I didn't quite catch that. ${TRY_THESE}`, stocks: [] });
             return;
         }
 
@@ -198,48 +225,59 @@ export function SymbolTable() {
         }
     }
 
-    if (state.status === 'loading') return <div>Loading symbols...</div>;
-    if (state.status === 'error') return <div>{state.message}</div>;
+    function clearAll() {
+        setAnswer(null);
+        setSelected(null);
+        setUrlState({ q: '' });
+    }
+
+    if (state.status === 'loading') return <main className="content"><p className="thinking">Loading…</p></main>;
+    if (state.status === 'error') return <main className="content"><p className="thinking">{state.message}</p></main>;
+
+    // The empty landing screen: no question asked, nothing typed
+    const onLanding = !answer && query.trim() === '';
+    const listHeight = Math.min(filtered.length * ROW_HEIGHT, MAX_LIST_HEIGHT);
+    const showFade = filtered.length * ROW_HEIGHT > MAX_LIST_HEIGHT;
 
     return (
-        <div className="content">
-            <h1 className="content-h1">Ask the market a question.</h1>
-            <p className="content-sub">Plain English. No filters to learn.</p>
-            <input
-                type="text"
-                className="search-input"
-                placeholder="Ask a question, or search symbols…"
-                value={query}
-                onChange={(e) => {
-                    // Typing again goes back to normal search
-                    setUrlState({ q: e.target.value });
-                    setAnswer(null);
-                    setInterpretError(false);
-                }}
-                onKeyDown={(e) => {
-                    if (e.key === 'Enter') handleSubmit();
-                }}
-            />
+        <main className="content">
+            <div className="content-head">
+                <h1 className="content-h1">Ask the market a question.</h1>
+                <p className="content-sub">Plain English. No filters to learn.</p>
+            </div>
 
-            {interpreting && <p>Thinking…</p>}
+            <div className="ask-bar">
+                <svg className="ask-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" />
+                    <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+                <label htmlFor="ask" className="sr-only">Ask a question or search for a stock</label>
+                <input
+                    id="ask"
+                    type="text"
+                    className="ask-input"
+                    placeholder="Which tech stocks fell today?"
+                    value={query}
+                    onChange={(e) => {
+                        // Typing again goes back to normal search
+                        setUrlState({ q: e.target.value });
+                        setAnswer(null);
+                    }}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter') handleSubmit();
+                    }}
+                />
+                <button type="button" className="ask-button" onClick={() => handleSubmit()}>
+                    Ask
+                </button>
+            </div>
 
-            {interpretError && (
-                <p>I couldn't answer that right now — showing text matches instead.</p>
-            )}
+            {interpreting && <p className="thinking">Thinking…</p>}
 
             {answer && (
                 <div className="answer">
                     <p className="answer-text" aria-live="polite">{answer.text}</p>
-                    <button
-                        className="text-btn"
-                        onClick={() => {
-                            setAnswer(null);
-                            setSelected(null);
-                            setUrlState({ q: '' });
-                        }}
-                    >
-                        Clear
-                    </button>
+                    <button type="button" className="text-btn" onClick={clearAll}>Clear</button>
                 </div>
             )}
 
@@ -247,72 +285,85 @@ export function SymbolTable() {
                 <div className="explain-panel">
                     <div className="explain-head">
                         <strong>Why {selected} is moving</strong>
-                        <button className="text-btn" onClick={() => setSelected(null)}>close</button>
+                        <button type="button" className="text-btn" onClick={() => setSelected(null)}>Close</button>
                     </div>
                     <p aria-live="polite" translate="no" className="explain-body">
                         {explaining && explanation === '' ? 'Thinking…' : explanation}
-                        {explaining && explanation !== '' && <span>▌</span>}
+                        {explaining && explanation !== '' && <span aria-hidden="true">▌</span>}
                     </p>
                 </div>
             )}
 
-            {!answer && (
-                <p className="results-count">
-                    {query.trim() === ''
-                        ? 'Watchlist'
-                        : `${filtered.length.toLocaleString()} ${filtered.length === 1 ? 'result' : 'results'}`}
-                </p>
+            {onLanding && (
+                <Movers gainers={GAINERS} losers={LOSERS} asOf={AS_OF} onSelect={explainSymbol} />
             )}
 
-            <div
-                ref={parentRef}
-                tabIndex={0}
-                role="group"
-                aria-label="Stock symbols, scrollable list"
-                aria-rowcount={filtered.length}
-                style={{ height: 600, overflow: 'auto' }}
-            >
-                <div
-                    style={{
-                        height: virtualizer.getTotalSize(),
-                        position: 'relative',
-                    }}
-                >
-                    {virtualizer.getVirtualItems().map((virtualRow) => {
-                        const s = filtered[virtualRow.index];
-                        return (
-                            <div
-                                key={s.symbol}
-                                role="row"
-                                aria-rowindex={virtualRow.index + 1}
-                                onClick={() => explainSymbol(s.symbol)}
-                                className="symbol-row"
-                                style={{
-                                    position: 'absolute',
-                                    top: 0,
-                                    left: 0,
-                                    width: '100%',
-                                    height: virtualRow.size,
-                                    transform: `translateY(${virtualRow.start}px)`,
-                                }}
-                            >
-                                <span className="symbol-ticker">{s.symbol}</span>
-                                <span className="symbol-name">{s.name}</span>
-                                {s.stock && (
-                                    <span className="symbol-quote num">
-                                        <span className="symbol-price">{formatPrice(s.stock.price)}</span>
-                                        <span className={isPositive(s.stock.changePercent) ? 'symbol-up' : 'symbol-down'}>
-                                            <span aria-hidden="true">{isPositive(s.stock.changePercent) ? '↑' : '↓'}</span>{' '}
-                                            {Math.abs(s.stock.changePercent).toFixed(2)}%
-                                        </span>
-                                    </span>
-                                )}
-                                <span className="symbol-chev">›</span>
+            <section className="section">
+                {onLanding && (
+                    <div className="section-head">
+                        <h2 className="section-title">Watchlist</h2>
+                        <span className="section-meta">Click any stock to see why it's moving</span>
+                    </div>
+                )}
+                {!answer && !onLanding && (
+                    <p className="results-count">
+                        {`${filtered.length.toLocaleString()} ${filtered.length === 1 ? 'result' : 'results'}`}
+                    </p>
+                )}
+
+                {filtered.length > 0 && (
+                    <div className="list-wrap">
+                        <div
+                            ref={parentRef}
+                            className="symbol-list"
+                            role="list"
+                            aria-label="Stocks"
+                            style={{ height: listHeight }}
+                        >
+                            <div style={{ height: virtualizer.getTotalSize(), position: 'relative' }}>
+                                {virtualizer.getVirtualItems().map((virtualRow) => {
+                                    const s = filtered[virtualRow.index];
+                                    return (
+                                        <div
+                                            key={s.symbol}
+                                            role="listitem"
+                                            aria-setsize={filtered.length}
+                                            aria-posinset={virtualRow.index + 1}
+                                            style={{
+                                                position: 'absolute',
+                                                top: 0,
+                                                left: 0,
+                                                width: '100%',
+                                                height: virtualRow.size,
+                                                transform: `translateY(${virtualRow.start}px)`,
+                                            }}
+                                        >
+                                            <button
+                                                type="button"
+                                                className="symbol-row"
+                                                onClick={() => explainSymbol(s.symbol)}
+                                            >
+                                                <span className="symbol-ticker">{s.symbol}</span>
+                                                <span className="symbol-name">{s.name}</span>
+                                                {s.stock && (
+                                                    <span className="symbol-quote num">
+                                                        <span className="symbol-price">{formatPrice(s.stock.price)}</span>
+                                                        <Change value={s.stock.changePercent} />
+                                                    </span>
+                                                )}
+                                                <svg className="symbol-chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                                                    <polyline points="6,3 11,8 6,13" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    );
+                                })}
                             </div>
-                        );
-                    })}
-                </div>
-            </div>
-        </div>
+                        </div>
+                        {showFade && <div className="list-fade" aria-hidden="true" />}
+                    </div>
+                )}
+            </section>
+        </main>
     );
 }

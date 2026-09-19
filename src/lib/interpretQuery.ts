@@ -16,7 +16,7 @@ const RankIntent = z.object({
   intent: z.literal('rank'),
   sector: Sector.optional(),
   metric: z.enum(['changePercent', 'marketCap']),
-  direction: Direction,                   // changePercent: up = best, down = worst
+  direction: Direction.optional(),                  
   limit: z.number().int().min(1).max(25), // marketCap: up = biggest
 });
 
@@ -57,6 +57,14 @@ export function parseIntentResponse(raw: string): InterpretResult {
     parsed = JSON.parse(cleaned);
   } catch {
     return { ok: false };
+  }
+
+  // Step 2b: models often write "field": null instead of leaving it out;
+  // treat null as missing (must happen BEFORE Zod validates)
+  if (parsed && typeof parsed === 'object') {
+    for (const [key, value] of Object.entries(parsed)) {
+      if (value === null) delete (parsed as Record<string, unknown>)[key];
+    }
   }
 
   // Step 3: validate against the union
