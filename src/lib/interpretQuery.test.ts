@@ -1,27 +1,35 @@
-import { describe, it, expect } from 'vitest';
-import { parseFilterResponse } from './interpretQuery';
+import { parseIntentResponse } from './interpretQuery';
 
-describe('parseFilterResponse', () => {
-  it('parses clean JSON', () => {
-    const result = parseFilterResponse('{"sector":"technology","direction":"down","threshold":5}');
-    expect(result).toEqual({
-      ok: true,
-      filter: { sector: 'technology', direction: 'down', threshold: 5 },
-    });
+describe('parseIntentResponse', () => {
+  it('parses a filter intent', () => {
+    const r = parseIntentResponse('{"intent":"filter","sector":"technology","direction":"down"}');
+    expect(r).toEqual({ ok: true, intent: { intent: 'filter', sector: 'technology', direction: 'down' } });
   });
 
-  it('strips markdown fences the model adds', () => {
-    const raw = '```json\n{"direction":"up"}\n```';
-    const result = parseFilterResponse(raw);
-    expect(result).toEqual({ ok: true, filter: { direction: 'up' } });
+  it('parses a lookup intent', () => {
+    const r = parseIntentResponse('{"intent":"lookup","symbol":"AMZN"}');
+    expect(r).toEqual({ ok: true, intent: { intent: 'lookup', symbol: 'AMZN' } });
+  });
+
+  it('strips markdown fences', () => {
+    const r = parseIntentResponse('```json\n{"intent":"unsupported"}\n```');
+    expect(r).toEqual({ ok: true, intent: { intent: 'unsupported' } });
+  });
+
+  it('rejects an unknown intent', () => {
+    expect(parseIntentResponse('{"intent":"buy_everything"}')).toEqual({ ok: false });
+  });
+
+  it('rejects a sector that is not one of the keys', () => {
+    expect(parseIntentResponse('{"intent":"filter","sector":"tech"}')).toEqual({ ok: false });
+  });
+
+  it('rejects an oversized rank limit', () => {
+    const r = parseIntentResponse('{"intent":"rank","metric":"changePercent","direction":"up","limit":5000}');
+    expect(r).toEqual({ ok: false });
   });
 
   it('rejects invalid JSON', () => {
-    expect(parseFilterResponse('not json at all')).toEqual({ ok: false });
-  });
-
-  it('rejects a bad direction value', () => {
-    const result = parseFilterResponse('{"direction":"sideways"}');
-    expect(result).toEqual({ ok: false });
+    expect(parseIntentResponse('not json')).toEqual({ ok: false });
   });
 });

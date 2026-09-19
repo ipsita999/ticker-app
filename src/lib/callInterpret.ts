@@ -1,4 +1,4 @@
-import { parseFilterResponse, type InterpretResult } from './interpretQuery';
+import { parseIntentResponse, type InterpretResult } from './interpretQuery';
 
 export async function callInterpret(query: string): Promise<InterpretResult> {
   try {
@@ -11,7 +11,7 @@ export async function callInterpret(query: string): Promise<InterpretResult> {
     if (!res.ok) return { ok: false };
 
     const data = await res.json();
-    return parseFilterResponse(data.raw);
+    return parseIntentResponse(data.raw);
   } catch {
     return { ok: false };
   }

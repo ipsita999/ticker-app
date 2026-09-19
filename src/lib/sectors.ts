@@ -1,17 +1,17 @@
 // Groups Finnhub's fine-grained industry labels into broad, plain-English
 // sectors, modeled on the standard 11-sector market classification.
 export const SECTORS = {
-  technology:    { name: 'Technology', industries: ['Technology', 'Semiconductors', 'Electrical Equipment'] },
-  communication: { name: 'Communication & media', industries: ['Media', 'Communications', 'Telecommunication'] },
-  financials:    { name: 'Financials', industries: ['Financial Services', 'Banking', 'Insurance'] },
-  healthcare:    { name: 'Healthcare', industries: ['Health Care', 'Pharmaceuticals', 'Biotechnology', 'Life Sciences Tools & Services'] },
-  consumer:      { name: 'Consumer (shopping & leisure)', industries: ['Retail', 'Automobiles', 'Hotels, Restaurants & Leisure', 'Textiles, Apparel & Luxury Goods'] },
-  staples:       { name: 'Consumer staples', industries: ['Consumer products', 'Beverages', 'Food Products', 'Tobacco'] },
-  industrials:   { name: 'Industrials', industries: ['Machinery', 'Aerospace & Defense', 'Road & Rail', 'Industrial Conglomerates', 'Professional Services', 'Commercial Services & Supplies'] },
-  energy:        { name: 'Energy', industries: ['Energy'] },
-  utilities:     { name: 'Utilities', industries: ['Utilities'] },
-  materials:     { name: 'Materials', industries: ['Chemicals', 'Metals & Mining'] },
-  realEstate:    { name: 'Real estate', industries: ['Real Estate'] },
+  technology:    { name: 'Technology', short: 'tech', industries: ['Technology', 'Semiconductors', 'Electrical Equipment'] },
+  communication: { name: 'Communication & media', short: 'communication and media', industries: ['Media', 'Communications', 'Telecommunication'] },
+  financials:    { name: 'Financials', short: 'financial', industries: ['Financial Services', 'Banking', 'Insurance'] },
+  healthcare:    { name: 'Healthcare', short: 'healthcare', industries: ['Health Care', 'Pharmaceuticals', 'Biotechnology', 'Life Sciences Tools & Services'] },
+  consumer:      { name: 'Consumer (shopping & leisure)', short: 'consumer', industries: ['Retail', 'Automobiles', 'Hotels, Restaurants & Leisure', 'Textiles, Apparel & Luxury Goods'] },
+  staples:       { name: 'Consumer staples', short: 'consumer staples', industries: ['Consumer products', 'Beverages', 'Food Products', 'Tobacco'] },
+  industrials:   { name: 'Industrials', short: 'industrial', industries: ['Machinery', 'Aerospace & Defense', 'Road & Rail', 'Industrial Conglomerates', 'Professional Services', 'Commercial Services & Supplies'] },
+  energy:        { name: 'Energy', short: 'energy', industries: ['Energy'] },
+  utilities:     { name: 'Utilities', short: 'utility', industries: ['Utilities'] },
+  materials:     { name: 'Materials', short: 'materials', industries: ['Chemicals', 'Metals & Mining'] },
+  realEstate:    { name: 'Real estate', short: 'real estate', industries: ['Real Estate'] },
 } as const;
 
 export type SectorKey = keyof typeof SECTORS;

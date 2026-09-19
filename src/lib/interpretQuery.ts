@@ -1,28 +1,57 @@
 import { z } from 'zod';
+import { SECTOR_KEYS, type SectorKey } from './sectors';
 
-// The schema: what a valid filter looks like at runtime
-const FilterSchema = z.object({
-  sector: z.string().optional(),
-  direction: z.enum(['up', 'down']).optional(),
-  threshold: z.number().optional(),
+const Sector = z.enum(SECTOR_KEYS as [SectorKey, ...SectorKey[]]);
+const Direction = z.enum(['up', 'down']);
+
+// One schema per kind of question
+const FilterIntent = z.object({
+  intent: z.literal('filter'),
+  sector: Sector.optional(),
+  direction: Direction.optional(),
+  threshold: z.number().positive().optional(),
 });
 
-// TypeScript type derived FROM the schema — one source of truth
-export type Filter = z.infer<typeof FilterSchema>;
+const RankIntent = z.object({
+  intent: z.literal('rank'),
+  sector: Sector.optional(),
+  metric: z.enum(['changePercent', 'marketCap']),
+  direction: Direction,                   // changePercent: up = best, down = worst
+  limit: z.number().int().min(1).max(25), // marketCap: up = biggest
+});
 
-// Result type: either we got a valid filter, or we couldn't
+const LookupIntent = z.object({
+  intent: z.literal('lookup'),
+  symbol: z.string().regex(/^[A-Z.]{1,10}$/),
+});
+
+const RefuseIntent = z.object({
+  intent: z.literal('refuse'),
+  symbol: z.string().regex(/^[A-Z.]{1,10}$/).optional(), // "should I buy AAPL" → offer AAPL
+});
+
+const UnsupportedIntent = z.object({
+  intent: z.literal('unsupported'),
+});
+
+// The router's output: exactly one of the above, told apart by `intent`
+const IntentSchema = z.discriminatedUnion('intent', [
+  FilterIntent, RankIntent, LookupIntent, RefuseIntent, UnsupportedIntent,
+]);
+
+export type Intent = z.infer<typeof IntentSchema>;
+export type FilterIntentT = z.infer<typeof FilterIntent>;
+export type RankIntentT = z.infer<typeof RankIntent>;
+
 export type InterpretResult =
-  | { ok: true; filter: Filter }
+  | { ok: true; intent: Intent }
   | { ok: false };
 
-export function parseFilterResponse(raw: string): InterpretResult {
+export function parseIntentResponse(raw: string): InterpretResult {
   // Step 1: strip markdown code fences the model sometimes adds
-  const cleaned = raw
-    .replace(/```json/g, '')
-    .replace(/```/g, '')
-    .trim();
+  const cleaned = raw.replace(/```json/g, '').replace(/```/g, '').trim();
 
-  // Step 2: try to parse it as JSON (might not be valid)
+  // Step 2: parse JSON
   let parsed: unknown;
   try {
     parsed = JSON.parse(cleaned);
@@ -30,11 +59,8 @@ export function parseFilterResponse(raw: string): InterpretResult {
     return { ok: false };
   }
 
-  // Step 3: validate the shape with Zod
-  const result = FilterSchema.safeParse(parsed);
-  if (!result.success) {
-    return { ok: false };
-  }
-
-  return { ok: true, filter: result.data };
+  // Step 3: validate against the union
+  const result = IntentSchema.safeParse(parsed);
+  if (!result.success) return { ok: false };
+  return { ok: true, intent: result.data };
 }
