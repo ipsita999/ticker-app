@@ -7,9 +7,9 @@
   'INTC','VZ','TXN','PM','QCOM','INTU','CAT','IBM','NOW','GE',
   'AMGN','NKE','SPGI','UNP','HON','LOW','COP','BA','GS','PFE',
   'AXP','ELV','BKNG','SBUX','MS','BLK','GILD','ADP','MDLZ','C',
-  'CB','DE','TJX','LMT','SYK','MMC','VRTX','ADI','REGN','SCHW',
+  'CB','DE','TJX','LMT','SYK','MRSH','VRTX','ADI','REGN','SCHW',
   'PLD','CI','SO','ZTS','BSX','MO','DUK','PANW','SLB','BDX',
   'AON','CME','ITW','EOG','APH','MU','PGR','WM','FCX','NOC',
-  'PLTR','UBER','ABNB','COIN','SNOW','SHOP','SQ','PYPL','ROKU','DASH',
+  'PLTR','UBER','ABNB','COIN','SNOW','SHOP','XYZ','PYPL','ROKU','DASH',
   'CROX','CAKE','DIN','PLNT','LULU','RH','ETSY','CHWY','DKNG','RBLX'
 

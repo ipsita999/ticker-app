@@ -12,7 +12,7 @@ if (!KEY) {
 
 const TICKERS_FILE = path.join(process.cwd(), 'scripts', 'tickers.txt');
 const OUT = path.join(process.cwd(), 'src', 'data', 'stocks.json');
-const SAVE_EVERY = 5;
+const SAVE_EVERY = 50;
 const LIMIT = Number(process.argv[2]) || Infinity; // optional: only the first N tickers
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

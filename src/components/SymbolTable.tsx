@@ -151,19 +151,12 @@ export function SymbolTable() {
                 </div>
             )}
             {selected && (
-                <div
-                    style={{
-                        border: '1px solid #ccc',
-                        borderRadius: 8,
-                        padding: 12,
-                        margin: '12px 0',
-                    }}
-                >
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <div className="explain-panel">
+                    <div className="explain-head">
                         <strong>Why {selected} is moving</strong>
-                        <button onClick={() => setSelected(null)}>close</button>
+                        <button className="text-btn" onClick={() => setSelected(null)}>close</button>
                     </div>
-                    <p aria-live="polite" translate="no" style={{ marginTop: 8, lineHeight: 1.6 }}>
+                    <p aria-live="polite" translate="no" className="explain-body">
                         {explaining && explanation === '' ? 'Thinking…' : explanation}
                         {explaining && explanation !== '' && <span>▌</span>}
                     </p>
@@ -206,8 +199,9 @@ export function SymbolTable() {
                                     transform: `translateY(${virtualRow.start}px)`,
                                 }}
                             >
-                                <span style={{ width: 80 }}>{s.symbol}</span>
-                                <span>{s.description}</span>
+                                <span className="symbol-ticker">{s.symbol}</span>
+                                <span className="symbol-name">{s.description}</span>
+                                <span className="symbol-chev">›</span>
                             </div>
                         )
                     })}

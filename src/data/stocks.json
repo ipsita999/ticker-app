@@ -133,5 +133,950 @@
     "price": 565.24,
     "changePercent": -0.0866,
     "lastUpdated": "2026-09-19T02:46:29.483Z"
+  },
+  {
+    "symbol": "JNJ",
+    "name": "Johnson & Johnson",
+    "sector": "Pharmaceuticals",
+    "marketCap": 650648.482079871,
+    "price": 269.99,
+    "changePercent": -0.0851,
+    "lastUpdated": "2026-09-19T02:48:22.610Z"
+  },
+  {
+    "symbol": "PG",
+    "name": "Procter & Gamble Co",
+    "sector": "Consumer products",
+    "marketCap": 340016.0142928708,
+    "price": 146.39,
+    "changePercent": -0.7862,
+    "lastUpdated": "2026-09-19T02:48:24.973Z"
+  },
+  {
+    "symbol": "HD",
+    "name": "Home Depot Inc",
+    "sector": "Retail",
+    "marketCap": 299286.9467378534,
+    "price": 299.98,
+    "changePercent": -0.8363,
+    "lastUpdated": "2026-09-19T02:48:27.266Z"
+  },
+  {
+    "symbol": "COST",
+    "name": "Costco Wholesale Corp",
+    "sector": "Retail",
+    "marketCap": 397051.0197976904,
+    "price": 895.31,
+    "changePercent": 0.1544,
+    "lastUpdated": "2026-09-19T02:48:29.622Z"
+  },
+  {
+    "symbol": "ORCL",
+    "name": "Oracle Corp",
+    "sector": "Technology",
+    "marketCap": 446333.6725028524,
+    "price": 147.61,
+    "changePercent": -1.9789,
+    "lastUpdated": "2026-09-19T02:48:31.894Z"
+  },
+  {
+    "symbol": "MRK",
+    "name": "Merck & Co Inc",
+    "sector": "Pharmaceuticals",
+    "marketCap": 362353.482395012,
+    "price": 146.87,
+    "changePercent": -0.1903,
+    "lastUpdated": "2026-09-19T02:48:34.497Z"
+  },
+  {
+    "symbol": "ABBV",
+    "name": "AbbVie Inc",
+    "sector": "Biotechnology",
+    "marketCap": 466448.26562483766,
+    "price": 263.96,
+    "changePercent": -0.0227,
+    "lastUpdated": "2026-09-19T02:48:36.909Z"
+  },
+  {
+    "symbol": "CVX",
+    "name": "Chevron Corp",
+    "sector": "Energy",
+    "marketCap": 413943.8468712207,
+    "price": 209.51,
+    "changePercent": -0.9737,
+    "lastUpdated": "2026-09-19T02:48:39.190Z"
+  },
+  {
+    "symbol": "KO",
+    "name": "Coca-Cola Co",
+    "sector": "Beverages",
+    "marketCap": 379699.9235546786,
+    "price": 88.25,
+    "changePercent": 0.2158,
+    "lastUpdated": "2026-09-19T02:48:41.454Z"
+  },
+  {
+    "symbol": "PEP",
+    "name": "PepsiCo Inc",
+    "sector": "Beverages",
+    "marketCap": 177094.67431597522,
+    "price": 129.75,
+    "changePercent": -2.9253,
+    "lastUpdated": "2026-09-19T02:48:43.869Z"
+  },
+  {
+    "symbol": "ADBE",
+    "name": "Adobe Inc",
+    "sector": "Technology",
+    "marketCap": 98945.6992828046,
+    "price": 248.92,
+    "changePercent": -1.4841,
+    "lastUpdated": "2026-09-19T02:48:46.142Z"
+  },
+  {
+    "symbol": "WMT",
+    "name": "Walmart Inc",
+    "sector": "Retail",
+    "marketCap": 884142.59,
+    "price": 106.73,
+    "changePercent": -0.0562,
+    "lastUpdated": "2026-09-19T02:48:48.435Z"
+  },
+  {
+    "symbol": "BAC",
+    "name": "Bank of America Corp",
+    "sector": "Banking",
+    "marketCap": 403691.37505167705,
+    "price": 57.73,
+    "changePercent": -0.7735,
+    "lastUpdated": "2026-09-19T02:48:50.699Z"
+  },
+  {
+    "symbol": "CRM",
+    "name": "Salesforce Inc",
+    "sector": "Technology",
+    "marketCap": 195808.16492103008,
+    "price": 237.92,
+    "changePercent": -2.0301,
+    "lastUpdated": "2026-09-19T02:48:52.974Z"
+  },
+  {
+    "symbol": "NFLX",
+    "name": "Netflix Inc",
+    "sector": "Media",
+    "marketCap": 298929.23870242457,
+    "price": 71.79,
+    "changePercent": -4.674,
+    "lastUpdated": "2026-09-19T02:48:55.308Z"
+  },
+  {
+    "symbol": "AMD",
+    "name": "Advanced Micro Devices Inc",
+    "sector": "Semiconductors",
+    "marketCap": 913892.1858580952,
+    "price": 559.82,
+    "changePercent": 2.7023,
+    "lastUpdated": "2026-09-19T02:48:57.574Z"
+  },
+  {
+    "symbol": "TMO",
+    "name": "Thermo Fisher Scientific Inc",
+    "sector": "Life Sciences Tools & Services",
+    "marketCap": 240871.87080009727,
+    "price": 651.45,
+    "changePercent": -1.0436,
+    "lastUpdated": "2026-09-19T02:48:59.946Z"
+  },
+  {
+    "symbol": "MCD",
+    "name": "McDonald's Corp",
+    "sector": "Hotels, Restaurants & Leisure",
+    "marketCap": 175664.91784884196,
+    "price": 248.24,
+    "changePercent": -0.0966,
+    "lastUpdated": "2026-09-19T02:49:02.220Z"
+  },
+  {
+    "symbol": "CSCO",
+    "name": "Cisco Systems Inc",
+    "sector": "Communications",
+    "marketCap": 431752.65785672807,
+    "price": 109.51,
+    "changePercent": -0.6622,
+    "lastUpdated": "2026-09-19T02:49:04.495Z"
+  },
+  {
+    "symbol": "ACN",
+    "name": "Accenture PLC",
+    "sector": "Technology",
+    "marketCap": 110938.98640528726,
+    "price": 181.29,
+    "changePercent": -4.7296,
+    "lastUpdated": "2026-09-19T02:49:06.854Z"
+  },
+  {
+    "symbol": "ABT",
+    "name": "Abbott Laboratories",
+    "sector": "Health Care",
+    "marketCap": 177554.63632389004,
+    "price": 102.61,
+    "changePercent": 0.3717,
+    "lastUpdated": "2026-09-19T02:49:09.125Z"
+  },
+  {
+    "symbol": "LIN",
+    "name": "Linde PLC",
+    "sector": "Chemicals",
+    "marketCap": 212235.27239527134,
+    "price": 460.4,
+    "changePercent": 0.4188,
+    "lastUpdated": "2026-09-19T02:49:11.394Z"
+  },
+  {
+    "symbol": "DHR",
+    "name": "Danaher Corp",
+    "sector": "Life Sciences Tools & Services",
+    "marketCap": 148899.48244904974,
+    "price": 211.81,
+    "changePercent": -0.3247,
+    "lastUpdated": "2026-09-19T02:49:13.687Z"
+  },
+  {
+    "symbol": "WFC",
+    "name": "Wells Fargo & Co",
+    "sector": "Banking",
+    "marketCap": 258340.26,
+    "price": 86.12,
+    "changePercent": -0.8862,
+    "lastUpdated": "2026-09-19T02:49:15.960Z"
+  },
+  {
+    "symbol": "DIS",
+    "name": "Walt Disney Co",
+    "sector": "Media",
+    "marketCap": 177278.94039276036,
+    "price": 102.67,
+    "changePercent": -2.5439,
+    "lastUpdated": "2026-09-19T02:49:18.341Z"
+  },
+  {
+    "symbol": "INTC",
+    "name": "Intel Corp",
+    "sector": "Semiconductors",
+    "marketCap": 574071.0700085956,
+    "price": 108.6,
+    "changePercent": -0.1838,
+    "lastUpdated": "2026-09-19T02:49:20.620Z"
+  },
+  {
+    "symbol": "VZ",
+    "name": "Verizon Communications Inc",
+    "sector": "Telecommunication",
+    "marketCap": 191587.05,
+    "price": 48.09,
+    "changePercent": -0.4966,
+    "lastUpdated": "2026-09-19T02:49:22.882Z"
+  },
+  {
+    "symbol": "TXN",
+    "name": "Texas Instruments Inc",
+    "sector": "Semiconductors",
+    "marketCap": 243508.3753901331,
+    "price": 266.64,
+    "changePercent": 3.2928,
+    "lastUpdated": "2026-09-19T02:49:25.231Z"
+  },
+  {
+    "symbol": "PM",
+    "name": "Philip Morris International Inc",
+    "sector": "Tobacco",
+    "marketCap": 293985.6765648012,
+    "price": 188.62,
+    "changePercent": -0.9765,
+    "lastUpdated": "2026-09-19T02:49:27.498Z"
+  },
+  {
+    "symbol": "QCOM",
+    "name": "Qualcomm Inc",
+    "sector": "Semiconductors",
+    "marketCap": 186647.5729883105,
+    "price": 177.72,
+    "changePercent": -5.8238,
+    "lastUpdated": "2026-09-19T02:49:29.859Z"
+  },
+  {
+    "symbol": "INTU",
+    "name": "Intuit Inc",
+    "sector": "Technology",
+    "marketCap": 81023.28180880737,
+    "price": 303.19,
+    "changePercent": -3.1744,
+    "lastUpdated": "2026-09-19T02:49:32.140Z"
+  },
+  {
+    "symbol": "CAT",
+    "name": "Caterpillar Inc",
+    "sector": "Machinery",
+    "marketCap": 371872.3730317619,
+    "price": 808.99,
+    "changePercent": 1.3048,
+    "lastUpdated": "2026-09-19T02:49:34.414Z"
+  },
+  {
+    "symbol": "IBM",
+    "name": "International Business Machines Corp",
+    "sector": "Technology",
+    "marketCap": 216266.95138579412,
+    "price": 229.55,
+    "changePercent": -3.449,
+    "lastUpdated": "2026-09-19T02:49:36.763Z"
+  },
+  {
+    "symbol": "NOW",
+    "name": "ServiceNow Inc",
+    "sector": "Technology",
+    "marketCap": 140075.98123465833,
+    "price": 135.47,
+    "changePercent": -2.1665,
+    "lastUpdated": "2026-09-19T02:49:39.036Z"
+  },
+  {
+    "symbol": "GE",
+    "name": "General Electric Co",
+    "sector": "Aerospace & Defense",
+    "marketCap": 326074.76814523345,
+    "price": 314.27,
+    "changePercent": 0.2552,
+    "lastUpdated": "2026-09-19T02:49:41.392Z"
+  },
+  {
+    "symbol": "AMGN",
+    "name": "Amgen Inc",
+    "sector": "Biotechnology",
+    "marketCap": 208494.73747357892,
+    "price": 385.65,
+    "changePercent": 1.5456,
+    "lastUpdated": "2026-09-19T02:49:43.658Z"
+  },
+  {
+    "symbol": "NKE",
+    "name": "Nike Inc",
+    "sector": "Textiles, Apparel & Luxury Goods",
+    "marketCap": 52679.04021501458,
+    "price": 35.51,
+    "changePercent": -2.3377,
+    "lastUpdated": "2026-09-19T02:49:45.952Z"
+  },
+  {
+    "symbol": "SPGI",
+    "name": "S&P Global Inc",
+    "sector": "Financial Services",
+    "marketCap": 119488.32672130033,
+    "price": 405.32,
+    "changePercent": 0.2994,
+    "lastUpdated": "2026-09-19T02:49:48.290Z"
+  },
+  {
+    "symbol": "UNP",
+    "name": "Union Pacific Corp",
+    "sector": "Road & Rail",
+    "marketCap": 165966.87902662082,
+    "price": 279.37,
+    "changePercent": -1.101,
+    "lastUpdated": "2026-09-19T02:49:50.553Z"
+  },
+  {
+    "symbol": "HON",
+    "name": "Honeywell International Inc",
+    "sector": "Industrial Conglomerates",
+    "marketCap": 65435.43464467383,
+    "price": 206.46,
+    "changePercent": -0.0145,
+    "lastUpdated": "2026-09-19T02:49:52.809Z"
+  },
+  {
+    "symbol": "LOW",
+    "name": "Lowe's Companies Inc",
+    "sector": "Retail",
+    "marketCap": 107997.28891961435,
+    "price": 192.49,
+    "changePercent": -0.8754,
+    "lastUpdated": "2026-09-19T02:49:55.112Z"
+  },
+  {
+    "symbol": "COP",
+    "name": "ConocoPhillips",
+    "sector": "Energy",
+    "marketCap": 158372.32874684516,
+    "price": 131.83,
+    "changePercent": -1.0211,
+    "lastUpdated": "2026-09-19T02:49:57.387Z"
+  },
+  {
+    "symbol": "BA",
+    "name": "Boeing Co",
+    "sector": "Aerospace & Defense",
+    "marketCap": 156651.3330321401,
+    "price": 198.2,
+    "changePercent": 0.6091,
+    "lastUpdated": "2026-09-19T02:49:59.747Z"
+  },
+  {
+    "symbol": "GS",
+    "name": "Goldman Sachs Group Inc",
+    "sector": "Financial Services",
+    "marketCap": 274283.4665906797,
+    "price": 942,
+    "changePercent": -0.9953,
+    "lastUpdated": "2026-09-19T02:50:02.028Z"
+  },
+  {
+    "symbol": "PFE",
+    "name": "Pfizer Inc",
+    "sector": "Pharmaceuticals",
+    "marketCap": 157652.96109827934,
+    "price": 27.66,
+    "changePercent": 0.0724,
+    "lastUpdated": "2026-09-19T02:50:04.293Z"
+  },
+  {
+    "symbol": "AXP",
+    "name": "American Express Co",
+    "sector": "Financial Services",
+    "marketCap": 210399.53487000146,
+    "price": 311.56,
+    "changePercent": 0.1253,
+    "lastUpdated": "2026-09-19T02:50:06.663Z"
+  },
+  {
+    "symbol": "ELV",
+    "name": "Elevance Health Inc",
+    "sector": "Health Care",
+    "marketCap": 89122.43814654516,
+    "price": 410.95,
+    "changePercent": -0.799,
+    "lastUpdated": "2026-09-19T02:50:08.933Z"
+  },
+  {
+    "symbol": "BKNG",
+    "name": "Booking Holdings Inc",
+    "sector": "Hotels, Restaurants & Leisure",
+    "marketCap": 126156.78796357906,
+    "price": 167.9,
+    "changePercent": -1.5365,
+    "lastUpdated": "2026-09-19T02:50:11.273Z"
+  },
+  {
+    "symbol": "SBUX",
+    "name": "Starbucks Corp",
+    "sector": "Hotels, Restaurants & Leisure",
+    "marketCap": 109246.19793113471,
+    "price": 95.83,
+    "changePercent": -0.8689,
+    "lastUpdated": "2026-09-19T02:50:13.592Z"
+  },
+  {
+    "symbol": "MS",
+    "name": "Morgan Stanley",
+    "sector": "Financial Services",
+    "marketCap": 318165.3245278807,
+    "price": 202.58,
+    "changePercent": -0.4619,
+    "lastUpdated": "2026-09-19T02:50:15.868Z"
+  },
+  {
+    "symbol": "BLK",
+    "name": "BlackRock Inc",
+    "sector": "Financial Services",
+    "marketCap": 173813.77177072194,
+    "price": 1069.78,
+    "changePercent": 1.501,
+    "lastUpdated": "2026-09-19T02:50:18.196Z"
+  },
+  {
+    "symbol": "GILD",
+    "name": "Gilead Sciences, Inc",
+    "sector": "Biotechnology",
+    "marketCap": 186129.65602397718,
+    "price": 150.11,
+    "changePercent": -0.5169,
+    "lastUpdated": "2026-09-19T02:50:20.477Z"
+  },
+  {
+    "symbol": "ADP",
+    "name": "Automatic Data Processing Inc",
+    "sector": "Professional Services",
+    "marketCap": 107745.60091205915,
+    "price": 271.22,
+    "changePercent": -0.3747,
+    "lastUpdated": "2026-09-19T02:50:22.811Z"
+  },
+  {
+    "symbol": "MDLZ",
+    "name": "Mondelez International Inc",
+    "sector": "Food Products",
+    "marketCap": 77663.34193633383,
+    "price": 60.85,
+    "changePercent": -1.9181,
+    "lastUpdated": "2026-09-19T02:50:25.084Z"
+  },
+  {
+    "symbol": "C",
+    "name": "Citigroup Inc",
+    "sector": "Banking",
+    "marketCap": 221035.83778003213,
+    "price": 131.77,
+    "changePercent": -0.7008,
+    "lastUpdated": "2026-09-19T02:50:27.344Z"
+  },
+  {
+    "symbol": "CB",
+    "name": "Chubb Limited",
+    "sector": "Insurance",
+    "marketCap": 131418.85351831908,
+    "price": 340.64,
+    "changePercent": -0.3685,
+    "lastUpdated": "2026-09-19T02:50:29.699Z"
+  },
+  {
+    "symbol": "DE",
+    "name": "Deere & Co",
+    "sector": "Machinery",
+    "marketCap": 184421.07642221497,
+    "price": 683.99,
+    "changePercent": -0.2392,
+    "lastUpdated": "2026-09-19T02:50:31.994Z"
+  },
+  {
+    "symbol": "TJX",
+    "name": "TJX Companies Inc",
+    "sector": "Retail",
+    "marketCap": 139960.69501062756,
+    "price": 127.24,
+    "changePercent": 0.5452,
+    "lastUpdated": "2026-09-19T02:50:34.391Z"
+  },
+  {
+    "symbol": "LMT",
+    "name": "Lockheed Martin Corp",
+    "sector": "Aerospace & Defense",
+    "marketCap": 123099.179698929,
+    "price": 533.38,
+    "changePercent": -0.8753,
+    "lastUpdated": "2026-09-19T02:50:36.663Z"
+  },
+  {
+    "symbol": "SYK",
+    "name": "Stryker Corp",
+    "sector": "Health Care",
+    "marketCap": 105528.61345839003,
+    "price": 275.12,
+    "changePercent": -1.7885,
+    "lastUpdated": "2026-09-19T02:50:38.937Z"
+  },
+  {
+    "symbol": "VRTX",
+    "name": "Vertex Pharmaceuticals Inc",
+    "sector": "Biotechnology",
+    "marketCap": 121090.56739399998,
+    "price": 508.34,
+    "changePercent": -1.5494,
+    "lastUpdated": "2026-09-19T02:50:43.537Z"
+  },
+  {
+    "symbol": "ADI",
+    "name": "Analog Devices Inc",
+    "sector": "Semiconductors",
+    "marketCap": 182060.93164429598,
+    "price": 375.72,
+    "changePercent": 3.604,
+    "lastUpdated": "2026-09-19T02:50:45.868Z"
+  },
+  {
+    "symbol": "REGN",
+    "name": "Regeneron Pharmaceuticals Inc",
+    "sector": "Biotechnology",
+    "marketCap": 80804.2222238328,
+    "price": 784.85,
+    "changePercent": -0.5827,
+    "lastUpdated": "2026-09-19T02:50:48.134Z"
+  },
+  {
+    "symbol": "SCHW",
+    "name": "Charles Schwab Corp",
+    "sector": "Financial Services",
+    "marketCap": 182012.57694773487,
+    "price": 105.25,
+    "changePercent": 0.5926,
+    "lastUpdated": "2026-09-19T02:50:50.404Z"
+  },
+  {
+    "symbol": "PLD",
+    "name": "Prologis Inc",
+    "sector": "Real Estate",
+    "marketCap": 130697.04952251042,
+    "price": 134.84,
+    "changePercent": -0.2515,
+    "lastUpdated": "2026-09-19T02:50:52.758Z"
+  },
+  {
+    "symbol": "CI",
+    "name": "Cigna Group",
+    "sector": "Health Care",
+    "marketCap": 72740.12732649653,
+    "price": 275.28,
+    "changePercent": -0.2609,
+    "lastUpdated": "2026-09-19T02:50:55.033Z"
+  },
+  {
+    "symbol": "SO",
+    "name": "Southern Co",
+    "sector": "Utilities",
+    "marketCap": 98379.0493558626,
+    "price": 85.52,
+    "changePercent": -1.4292,
+    "lastUpdated": "2026-09-19T02:50:57.300Z"
+  },
+  {
+    "symbol": "ZTS",
+    "name": "Zoetis Inc",
+    "sector": "Pharmaceuticals",
+    "marketCap": 31873.91,
+    "price": 71.4,
+    "changePercent": -2.2186,
+    "lastUpdated": "2026-09-19T02:50:59.606Z"
+  },
+  {
+    "symbol": "BSX",
+    "name": "Boston Scientific Corp",
+    "sector": "Health Care",
+    "marketCap": 62809.60509097268,
+    "price": 43.34,
+    "changePercent": -0.4822,
+    "lastUpdated": "2026-09-19T02:51:01.871Z"
+  },
+  {
+    "symbol": "MO",
+    "name": "Altria Group Inc",
+    "sector": "Tobacco",
+    "marketCap": 116080.5906007931,
+    "price": 69.52,
+    "changePercent": -0.2582,
+    "lastUpdated": "2026-09-19T02:51:04.227Z"
+  },
+  {
+    "symbol": "DUK",
+    "name": "Duke Energy Corp",
+    "sector": "Utilities",
+    "marketCap": 91638.40138734815,
+    "price": 117.53,
+    "changePercent": -0.852,
+    "lastUpdated": "2026-09-19T02:51:06.506Z"
+  },
+  {
+    "symbol": "PANW",
+    "name": "Palo Alto Networks Inc",
+    "sector": "Technology",
+    "marketCap": 297408.438064125,
+    "price": 363.58,
+    "changePercent": -3.0608,
+    "lastUpdated": "2026-09-19T02:51:08.820Z"
+  },
+  {
+    "symbol": "SLB",
+    "name": "SLB NV",
+    "sector": "Energy",
+    "marketCap": 75869.40870277882,
+    "price": 51.12,
+    "changePercent": -1.8433,
+    "lastUpdated": "2026-09-19T02:51:11.133Z"
+  },
+  {
+    "symbol": "BDX",
+    "name": "Becton Dickinson and Co",
+    "sector": "Health Care",
+    "marketCap": 49285.67078323972,
+    "price": 180.94,
+    "changePercent": -0.2426,
+    "lastUpdated": "2026-09-19T02:51:13.645Z"
+  },
+  {
+    "symbol": "AON",
+    "name": "Aon PLC",
+    "sector": "Insurance",
+    "marketCap": 62712.76323615929,
+    "price": 295.64,
+    "changePercent": -0.1385,
+    "lastUpdated": "2026-09-19T02:51:15.913Z"
+  },
+  {
+    "symbol": "CME",
+    "name": "CME Group Inc",
+    "sector": "Financial Services",
+    "marketCap": 99247.46623802058,
+    "price": 276.01,
+    "changePercent": 1.7924,
+    "lastUpdated": "2026-09-19T02:51:18.183Z"
+  },
+  {
+    "symbol": "ITW",
+    "name": "Illinois Tool Works Inc",
+    "sector": "Machinery",
+    "marketCap": 76730.8155125443,
+    "price": 269.42,
+    "changePercent": 0.714,
+    "lastUpdated": "2026-09-19T02:51:20.473Z"
+  },
+  {
+    "symbol": "EOG",
+    "name": "EOG Resources Inc",
+    "sector": "Energy",
+    "marketCap": 75652.84351678539,
+    "price": 144.23,
+    "changePercent": -0.8524,
+    "lastUpdated": "2026-09-19T02:51:22.738Z"
+  },
+  {
+    "symbol": "APH",
+    "name": "Amphenol Corp",
+    "sector": "Electrical Equipment",
+    "marketCap": 191235.75073250415,
+    "price": 77.55,
+    "changePercent": -1.0463,
+    "lastUpdated": "2026-09-19T02:51:25.018Z"
+  },
+  {
+    "symbol": "MU",
+    "name": "Micron Technology Inc",
+    "sector": "Semiconductors",
+    "marketCap": 1147237.4768553553,
+    "price": 1015.8,
+    "changePercent": 3.9182,
+    "lastUpdated": "2026-09-19T02:51:27.353Z"
+  },
+  {
+    "symbol": "PGR",
+    "name": "Progressive Corp",
+    "sector": "Insurance",
+    "marketCap": 124053.21893729086,
+    "price": 213.48,
+    "changePercent": -1.2992,
+    "lastUpdated": "2026-09-19T02:51:29.632Z"
+  },
+  {
+    "symbol": "WM",
+    "name": "Waste Management Inc",
+    "sector": "Commercial Services & Supplies",
+    "marketCap": 90467.54,
+    "price": 211.1,
+    "changePercent": -1.0453,
+    "lastUpdated": "2026-09-19T02:51:31.985Z"
+  },
+  {
+    "symbol": "FCX",
+    "name": "Freeport-McMoRan Inc",
+    "sector": "Metals & Mining",
+    "marketCap": 102732.68659333524,
+    "price": 71.54,
+    "changePercent": 0.9739,
+    "lastUpdated": "2026-09-19T02:51:34.256Z"
+  },
+  {
+    "symbol": "NOC",
+    "name": "Northrop Grumman Corp",
+    "sector": "Aerospace & Defense",
+    "marketCap": 74922.62353145407,
+    "price": 527.39,
+    "changePercent": 0.6469,
+    "lastUpdated": "2026-09-19T02:51:36.529Z"
+  },
+  {
+    "symbol": "PLTR",
+    "name": "Palantir Technologies Inc",
+    "sector": "Technology",
+    "marketCap": 426879.2871889341,
+    "price": 177.64,
+    "changePercent": 0.7944,
+    "lastUpdated": "2026-09-19T02:51:38.919Z"
+  },
+  {
+    "symbol": "UBER",
+    "name": "Uber Technologies Inc",
+    "sector": "Road & Rail",
+    "marketCap": 144000.4983178637,
+    "price": 70.5,
+    "changePercent": -0.5221,
+    "lastUpdated": "2026-09-19T02:51:41.186Z"
+  },
+  {
+    "symbol": "ABNB",
+    "name": "Airbnb Inc",
+    "sector": "Hotels, Restaurants & Leisure",
+    "marketCap": 99530.15425061966,
+    "price": 166.22,
+    "changePercent": 0.1748,
+    "lastUpdated": "2026-09-19T02:51:43.557Z"
+  },
+  {
+    "symbol": "COIN",
+    "name": "Coinbase Global Inc",
+    "sector": "Financial Services",
+    "marketCap": 51250.33725,
+    "price": 194.25,
+    "changePercent": 11.6572,
+    "lastUpdated": "2026-09-19T02:51:45.829Z"
+  },
+  {
+    "symbol": "SNOW",
+    "name": "Snowflake Inc",
+    "sector": "Technology",
+    "marketCap": 117281.30501873553,
+    "price": 332.43,
+    "changePercent": -1.7613,
+    "lastUpdated": "2026-09-19T02:51:48.103Z"
+  },
+  {
+    "symbol": "SHOP",
+    "name": "Shopify Inc",
+    "sector": "Technology",
+    "marketCap": 165333.7527543331,
+    "price": 128.5,
+    "changePercent": -0.0778,
+    "lastUpdated": "2026-09-19T02:51:50.453Z"
+  },
+  {
+    "symbol": "PYPL",
+    "name": "PayPal Holdings Inc",
+    "sector": "Financial Services",
+    "marketCap": 44834.70337223743,
+    "price": 52.41,
+    "changePercent": -1.0011,
+    "lastUpdated": "2026-09-19T02:51:55.098Z"
+  },
+  {
+    "symbol": "ROKU",
+    "name": "Roku Inc",
+    "sector": "Media",
+    "marketCap": 22816.86587191822,
+    "price": 153.64,
+    "changePercent": -0.2856,
+    "lastUpdated": "2026-09-19T02:51:57.373Z"
+  },
+  {
+    "symbol": "DASH",
+    "name": "DoorDash Inc",
+    "sector": "Hotels, Restaurants & Leisure",
+    "marketCap": 83605.51606053597,
+    "price": 192.94,
+    "changePercent": -0.8326,
+    "lastUpdated": "2026-09-19T02:51:59.635Z"
+  },
+  {
+    "symbol": "CROX",
+    "name": "Crocs Inc",
+    "sector": "Textiles, Apparel & Luxury Goods",
+    "marketCap": 5860.806089246179,
+    "price": 122.24,
+    "changePercent": -0.6179,
+    "lastUpdated": "2026-09-19T02:52:01.984Z"
+  },
+  {
+    "symbol": "CAKE",
+    "name": "Cheesecake Factory Inc",
+    "sector": "Hotels, Restaurants & Leisure",
+    "marketCap": 4802.398689108585,
+    "price": 96.51,
+    "changePercent": 0.6676,
+    "lastUpdated": "2026-09-19T02:52:04.530Z"
+  },
+  {
+    "symbol": "DIN",
+    "name": "Dine Brands Global Inc",
+    "sector": "Hotels, Restaurants & Leisure",
+    "marketCap": 353.31688049856734,
+    "price": 27.91,
+    "changePercent": -0.0358,
+    "lastUpdated": "2026-09-19T02:52:06.832Z"
+  },
+  {
+    "symbol": "PLNT",
+    "name": "Planet Fitness Inc",
+    "sector": "Hotels, Restaurants & Leisure",
+    "marketCap": 3738.1267907054703,
+    "price": 49.49,
+    "changePercent": -0.8415,
+    "lastUpdated": "2026-09-19T02:52:09.095Z"
+  },
+  {
+    "symbol": "LULU",
+    "name": "Lululemon Athletica Inc",
+    "sector": "Textiles, Apparel & Luxury Goods",
+    "marketCap": 11357.903649408592,
+    "price": 98.06,
+    "changePercent": -1.3382,
+    "lastUpdated": "2026-09-19T02:52:11.424Z"
+  },
+  {
+    "symbol": "RH",
+    "name": "RH",
+    "sector": "Retail",
+    "marketCap": 2395.8019185272046,
+    "price": 126.54,
+    "changePercent": -0.2208,
+    "lastUpdated": "2026-09-19T02:52:13.695Z"
+  },
+  {
+    "symbol": "ETSY",
+    "name": "ETSY Inc",
+    "sector": "Retail",
+    "marketCap": 6663.354969712467,
+    "price": 72.6,
+    "changePercent": 0.3594,
+    "lastUpdated": "2026-09-19T02:52:16.050Z"
+  },
+  {
+    "symbol": "CHWY",
+    "name": "Chewy Inc",
+    "sector": "Retail",
+    "marketCap": 8287.739731223925,
+    "price": 20.62,
+    "changePercent": -1.3397,
+    "lastUpdated": "2026-09-19T02:52:18.323Z"
+  },
+  {
+    "symbol": "DKNG",
+    "name": "Draftkings Inc",
+    "sector": "Hotels, Restaurants & Leisure",
+    "marketCap": 10797.875714786385,
+    "price": 21.75,
+    "changePercent": -3.2043,
+    "lastUpdated": "2026-09-19T02:52:20.605Z"
+  },
+  {
+    "symbol": "RBLX",
+    "name": "Roblox Corp",
+    "sector": "Media",
+    "marketCap": 34161.45716186653,
+    "price": 47.82,
+    "changePercent": 0.6737,
+    "lastUpdated": "2026-09-19T02:52:22.952Z"
+  },
+  {
+    "symbol": "MRSH",
+    "name": "Marsh & McLennan Companies Inc",
+    "sector": "Insurance",
+    "marketCap": 83516.7457976256,
+    "price": 175.01,
+    "changePercent": 0.2463,
+    "lastUpdated": "2026-09-19T02:56:03.418Z"
+  },
+  {
+    "symbol": "XYZ",
+    "name": "Block Inc",
+    "sector": "Financial Services",
+    "marketCap": 49156,
+    "price": 76.28,
+    "changePercent": -0.2485,
+    "lastUpdated": "2026-09-19T02:56:05.817Z"
   }
 ]

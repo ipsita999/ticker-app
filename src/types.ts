@@ -22,3 +22,14 @@ export interface StockSymbol {
     symbol: string;
     description: string;
 }
+
+// One entry in src/data/stocks.json (built by scripts/build-stocks.mjs)
+export interface Stock {
+  symbol: string;
+  name: string;
+  sector: string;        // Finnhub's industry label, e.g. "Semiconductors"
+  marketCap: number;     // in millions of USD, as Finnhub reports it
+  price: number;
+  changePercent: number;
+  lastUpdated: string;   // ISO timestamp
+}

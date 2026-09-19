@@ -150,9 +150,106 @@ Added <main> landmark, made the virtualized scroll container keyboard-focusable 
 
 Vitest + React Testing Library. Unit-tested pure functions (format, movers) and a component (QuoteCard) with the fetch hook mocked via vi.mock. Query by visible text, not implementation. The mutation-guard test on sortByAbsoluteChange locks in the no-mutate contract. 10 tests, 3 files.
 
-## Phase & — LLM natural-language filtering.
+## Phase 7 — LLM natural-language filtering.
 
  Serverless function (api/interpret.ts) calls Claude Haiku to translate plain-English queries into structured filters. Cost controls: hard $5 provider cap, Haiku (cheapest), low max_tokens, input-length guard, submit-only (not per-keystroke). Output validated with Zod — strips markdown fences, JSON.parse in try/catch, safeParse against schema, falls back to manual search on any failure. Interpreted filter shown transparently as editable chips. KNOWN GAP: symbol dataset lacks sector/price fields, so filters interpret but don't yet execute — next step is richer market data.
+
+
+## Phase 8 — Streaming "why it moved" explanations (RAG).
+
+Serverless function (api/explain.ts) fetches the last 14 days of company news from
+Finnhub server-side, passes the top 5 headlines + summaries to Claude Haiku as
+context, and streams a 2–3 sentence plain-English explanation back with res.write.
+Frontend reads the stream with res.body.getReader() + TextDecoder, appending chunks
+to state, with a "Thinking…" state before the first chunk, a ▌ cursor while
+streaming, and aria-live="polite" so screen readers announce it without interrupting.
+No vector database — a handful of documents per symbol makes semantic search
+overkill. Grounding works: when headlines didn't explain a move, the model said so
+instead of inventing a reason. Bugs fixed: (1) the no-news path returned JSON while
+the frontend read plain text, so raw {"text":...} appeared on screen — both paths
+now return plain text; (2) the model added a stray markdown heading — prompt now
+requires plain prose only. KNOWN GAPS: rows are clickable divs, not keyboard-
+accessible yet; explanations aren't cached per symbol per day.
+
+## Phase 8.5 — Design & visual polish. (IN PROGRESS — not complete)
+
+Direction: amber editorial base with a rusty-mauve accent (#A65A5A light /
+#D98C8C dark), Georgia serif headlines + Inter body, tabular numbers, rounded
+corners, and ↑/↓ arrows paired with green/red so meaning never relies on color alone.
+Design tokens live in theme.css with semantic names (--ink, --paper), and dark
+mode comes from prefers-color-scheme, so components never know which theme is active.
+Chose a sidebar layout over a split panel: a persistent branded rail plus a wide
+content area that can hold charts, compare and alerts later; future tabs are
+marked "soon" rather than faked. Watchlist prices: chose Option A (fetch ~24
+watchlist quotes once, in parallel, into a lookup object) over Option B (fetch
+quotes for visible virtualized rows) — simpler, and it avoids scroll thrash.
+Gotchas: Vite's default index.css and #root styles fought the new tokens; CSS
+was once edited in the wrong file.
+DONE: tokens, sidebar, headline, rows (hover + chevron), explanation panel,
+watchlist prices.
+NOT DONE: search input + example chips styling, scroll fade, keyboard-accessible
+rows with focus ring, loading/empty states, answer layouts for the new question
+types, "Prices as of" label, responsive sidebar, contrast re-check.
+
+
+## Phase 7.5 — "Ask the market": stock dataset + 4-layer assistant. (IN PROGRESS)
+
+Why: Phase 7 interpreted "tech stocks down 5%" perfectly but returned 0 results —
+the 31k-symbol list has only ticker + name, no sector or price, so there was
+nothing to filter. The headline promises "ask the market a question," so without
+real data the app had no use case.
+
+Data strategy: stay on the Finnhub free tier (~60 calls/min) with a curated
+universe instead of all 31k symbols — started with ~120 to prove it, target
+~1000 (Russell 1000). Refresh at the rate data changes: sector once (never
+changes), prices hourly during market hours, news on demand when a stock is
+clicked (Phase 8). Niche stocks outside the set get fetched on demand (1–2 calls).
+"Top N per sector" needs no extra fetching — it's filter + sort over the same data.
+Rejected: enriching all 31k (~9 hours of calls), paid data (not needed for a
+non-monetized portfolio project; FMP ~$19/mo is the option if that changes).
+
+Enrichment script (scripts/build-stocks.mjs): calls profile2 (sector, market cap)
++ quote (price, % change) per stock. Crash-safe: saves every 50 stocks, resumes
+by skipping saved symbols (idempotent), retries once with a 5s pause (handles
+429 rate limits), writes to a .tmp file then renames so a crash can't corrupt
+the output. Tickers are read from scripts/tickers.txt with an optional count
+limit, so the list grows without touching code. Verified by killing a run
+mid-way and confirming it resumed. Key read with node --env-file=.env so it
+never appears in terminal history.
+
+Finding: Finnhub labels are fine-grained industries, not broad sectors —
+NVDA = Semiconductors, GOOGL/META = Media, AMZN = Retail, JPM = Banking vs
+V/MA = Financial Services. So "tech stocks" must map to several labels. Plan:
+a plain-English → Finnhub-labels mapping, with the valid labels given to the
+LLM so it can't invent a sector the data doesn't have.
+
+Production refresh: Vercel cron is daily-only on the Hobby plan, and a
+~17-min refresh is too long for a serverless function. Chose GitHub Actions
+(jobs can run up to 6h) on a weekday market-hours schedule. Split the data:
+sectors.json bundled with the app (static), prices.json committed by the Action
+to a separate `data` branch and fetched at runtime — no redeploys, clean main
+history, and a "Prices as of…" label shows freshness. Rejected: committing to
+main (hourly commits + redeploys), a hosted store like Vercel Blob (extra
+service; revisit if outgrown).
+
+Assistant built in 4 shippable layers: (1) broad sector/direction/threshold
+questions + rankings from the dataset, with the LLM upgraded to an intent router
+(filter, rank, lookup, knowledge, category, refuse, unsupported); (2) knowledge
+questions ("what's a P/E ratio?") answered directly by the LLM; (3) niche
+categories ("gold companies") — say honestly there's no such sector, LLM names
+the companies, validate tickers, fetch real numbers; (4) multi-part questions.
+Principle unchanged from Phase 7: the LLM classifies, deterministic code executes.
+Never dead-end — when a question is too niche, say what can't be done and
+suggest what can. Sequencing: Layers 1–2 → finish styling → deploy → Layers 3–4.
+
+Security: found .env tracked in git and pushed to GitHub. Rotated both keys
+(Anthropic + Finnhub), untracked it with git rm --cached, added .env to
+.gitignore. Old keys remain in history but are revoked, so they're useless.
+
+DONE: dataset approach, crash-safe script, resume test, first sector labels.
+NOT DONE: full 120 run, sector mapping, rewiring the filter to stocks.json,
+intent router, on-demand lookup, 1000-stock list, data split + GitHub Action,
+Layers 2–4.
 
 ## Open TODOs / deferred
 
