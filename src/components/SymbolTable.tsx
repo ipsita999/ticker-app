@@ -47,7 +47,7 @@ const NO_ADVICE = "I can't give investment advice or predictions.";
 type Row = { symbol: string; name: string; stock?: Stock };
 
 // The app's reply to a question: a sentence plus the stocks it refers to
-type Answer = { text: string; stocks: Stock[] };
+type Answer = { text: string; stocks: Stock[]; followUp?: string };
 
 function toRow(symbol: string, name: string): Row {
     return { symbol, name, stock: STOCK_BY_SYMBOL.get(symbol) };
@@ -179,6 +179,9 @@ export function SymbolTable({ asked }: { asked: AskRequest | null }) {
             case 'lookup':
                 await answerLookup(intent.symbol);
                 break;
+            case 'knowledge':
+                setAnswer({ text: intent.answer, stocks: [], followUp: intent.followUp });
+                break;
             case 'refuse':
                 if (intent.symbol) {
                     await answerLookup(intent.symbol, `${NO_ADVICE} Here's how it's doing today instead.`);
@@ -231,6 +234,12 @@ export function SymbolTable({ asked }: { asked: AskRequest | null }) {
         setUrlState({ q: '' });
     }
 
+    // Ask a question as if the user typed it
+    function ask(text: string) {
+        setUrlState({ q: text });
+        handleSubmit(text);
+    }
+
     if (state.status === 'loading') return <main className="content"><p className="thinking">Loading…</p></main>;
     if (state.status === 'error') return <main className="content"><p className="thinking">{state.message}</p></main>;
 
@@ -276,7 +285,14 @@ export function SymbolTable({ asked }: { asked: AskRequest | null }) {
 
             {answer && (
                 <div className="answer">
-                    <p className="answer-text" aria-live="polite">{answer.text}</p>
+                    <div className="answer-body">
+                        <p className="answer-text" aria-live="polite">{answer.text}</p>
+                        {answer.followUp && (
+                            <button type="button" className="follow-up" onClick={() => ask(answer.followUp!)}>
+                                {answer.followUp}
+                            </button>
+                        )}
+                    </div>
                     <button type="button" className="text-btn" onClick={clearAll}>Clear</button>
                 </div>
             )}

@@ -40,4 +40,16 @@ describe('parseIntentResponse', () => {
     const r = parseIntentResponse('{"intent":"rank","metric":"changePercent","limit":10}');
     expect(r).toEqual({ ok: true, intent: { intent: 'rank', metric: 'changePercent', limit: 10 } });
   });
+    it('parses a knowledge answer with a follow-up question', () => {
+    const r = parseIntentResponse(
+      '{"intent":"knowledge","answer":"A sector is a group of similar companies.","followUp":"Tech stocks that are down"}'
+    );
+    expect(r).toEqual({
+      ok: true,
+      intent: { intent: 'knowledge', answer: 'A sector is a group of similar companies.', followUp: 'Tech stocks that are down' },
+    });
+  });
+  it('rejects a knowledge intent with an empty answer', () => {
+    expect(parseIntentResponse('{"intent":"knowledge","answer":""}')).toEqual({ ok: false });
+  });
 });

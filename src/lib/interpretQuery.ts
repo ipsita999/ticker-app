@@ -25,6 +25,12 @@ const LookupIntent = z.object({
   symbol: z.string().regex(/^[A-Z.]{1,10}$/),
 });
 
+const KnowledgeIntent = z.object({
+  intent: z.literal('knowledge'),
+  answer: z.string().min(1).max(900),     // a short plain-English explanation
+  followUp: z.string().max(80).optional(), // a data question the app CAN answer
+});
+
 const RefuseIntent = z.object({
   intent: z.literal('refuse'),
   symbol: z.string().regex(/^[A-Z.]{1,10}$/).optional(), // "should I buy AAPL" → offer AAPL
@@ -34,9 +40,10 @@ const UnsupportedIntent = z.object({
   intent: z.literal('unsupported'),
 });
 
+
 // The router's output: exactly one of the above, told apart by `intent`
 const IntentSchema = z.discriminatedUnion('intent', [
-  FilterIntent, RankIntent, LookupIntent, RefuseIntent, UnsupportedIntent,
+  FilterIntent, RankIntent, LookupIntent, KnowledgeIntent, RefuseIntent, UnsupportedIntent,
 ]);
 
 export type Intent = z.infer<typeof IntentSchema>;

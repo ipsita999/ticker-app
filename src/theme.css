@@ -442,3 +442,19 @@ button:focus-visible {
   .symbol-name, .mover-price { display: none; }
   .symbol-ticker { width: 64px; }
 }
+
+.answer-body { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+
+/* A suggested question the user can run with one click */
+.follow-up {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--chip-border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.follow-up:hover { background: var(--accent-tint); border-color: var(--accent); }
