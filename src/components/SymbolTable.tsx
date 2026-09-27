@@ -410,6 +410,7 @@ export function SymbolTable({ asked }: { asked: AskRequest | null }) {
                         </div>
                     )}
                 </section>
+                            <p className="content-disclaimer">Informational only. Not investment advice.</p>
             </main>
             {selected && (
                 <StockPanel

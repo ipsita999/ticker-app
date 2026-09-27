@@ -251,6 +251,212 @@ NOT DONE: full 120 run, sector mapping, rewiring the filter to stocks.json,
 intent router, on-demand lookup, 1000-stock list, data split + GitHub Action,
 Layers 2–4.
 
+## Phase 7.5 — Layer 1: the intent router. (DONE)
+
+Upgraded the LLM step from "return a filter object" to "classify the question":
+filter, rank, lookup, knowledge, category, refuse, unsupported. Validated with a
+Zod discriminatedUnion and handled with a switch, so TypeScript narrows each case
+and adding an eighth intent later points at every place that needs handling.
+
+Principle held: the model proposes, deterministic code disposes. Lookup tickers
+are checked against the 31k-symbol list before anything is fetched; a stock in
+the dataset is instant, one outside it is fetched on demand (quote + profile in
+parallel with Promise.all). Answer sentences are generated in code from the same
+results shown in the list, so the text can never disagree with the rows and costs
+nothing extra. Rejected: having the LLM write the answers (a second call, and it
+could contradict the data on screen).
+
+Honest edge cases rather than confident ones: "even the best of them is down"
+when a sector's top performer is negative; refusals still show the stock's real
+numbers instead of dead-ending; unrecognised questions get example prompts rather
+than "0 results".
+
+Bugs found and fixed: the model returns {"direction": null} instead of omitting
+the field, so the parser now treats null as missing; a field the prompt said to
+omit was still required in the schema — caught by curling the raw output before
+touching any code, which confirmed the model was right and the validation wrong.
+
+
+## Phase 7.5 — Sector mapping over Finnhub industries. (DONE)
+
+Finnhub returns ~44 fine-grained industry labels, not the 11 broad sectors people
+think in. Built src/lib/sectors.ts grouping them, modeled on the standard
+11-sector market classification so the grouping is defensible rather than
+invented. `as const` plus `keyof typeof` makes the object the single source of
+truth for the type; a reverse-lookup Map built once answers "which sector is
+Semiconductors in?" instantly.
+
+The test that earned its place: "covers every industry in stocks.json" checks the
+mapping against the real data. Going from 120 to 1000 stocks brought in 12 new
+labels (Airlines, Packaging, Auto Components, Marine…) and the test failed with
+the exact list. Without it those stocks would have silently vanished from every
+sector question.
+
+Follow-up bug: "best semiconductor stocks" returned Palo Alto Networks and
+CrowdStrike, because the router could only express broad sectors and mapped chips
+to all of technology. Fixed by letting filter and rank accept an exact `industry`
+as well as a `sector`, with the real Finnhub labels given to the model, so it can
+only pick vocabulary that exists in the data.
+
+
+## Phase 7.5 — Layer 2: knowledge questions. (DONE)
+
+Added a `knowledge` intent: the model answers in the same router call rather than
+a second request, 2–4 plain sentences, plus a follow-up question the app can
+answer from data, rendered as a clickable button so answers never dead-end.
+
+The rule that matters: explain concepts, never state live facts. The model's
+knowledge is frozen at training time, so prices, ratios and recent news are
+forbidden outright — the app has real ones. Slower-moving facts (executives,
+company structure) may be stated but must be framed as possibly outdated, and it
+must not state a specific cutoff date, because models are unreliable about their
+own. Tested with "what's Apple's P/E?" (explains P/E, invents no number) and
+"who's the CEO of Nvidia?" (frames it honestly rather than risking a stale name).
+
+Tradeoff: prose inside JSON can occasionally break the format; Zod rejects it and
+the user gets the nudge instead of an error.
+
+
+## Phase 7.5 — Layer 3: niche categories. (DONE)
+
+"How are gold companies doing?" has no sector to match, so the model contributes
+what the data lacks: it recognises the group, names the largest US-listed
+companies in it, and adds an honest note that this isn't a sector in the data.
+Every ticker it returns is verified against the symbol list before being fetched,
+and the lookups run in parallel.
+
+Known limitation found in testing: verifying that a ticker *exists* is not the
+same as verifying it's the *right company*. The model suggested GOLD for gold
+miners — Barrick's former ticker, since reassigned to an unrelated company — and
+validation passed because the symbol is real and trading. A stronger check would
+have the model state the industry it expects for the category and drop results
+whose actual industry doesn't match.
+
+
+## Phase 7.5 — Evals for the router. (DONE)
+
+Built scripts/eval-router.mjs: 42 questions with expected classifications,
+partial-matched so optional fields don't break cases, grouped by intent so
+failures point at a weak area rather than a number.
+
+Baseline 74%. The failures clustered, which pointed at causes: the sector list in
+the prompt had been damaged in an edit so the model only ever saw 4 of 11 valid
+sectors, and the industry vocabulary was missing entirely. Fixing both, plus
+few-shot examples, took it to 90%, then 93%.
+
+The last three "failures" were wrong expectations, not model errors: it chose
+industry "Banking" over sector "financials" (more precise), and answered "what's
+dragging the market down" as a knowledge question while admitting it lacks
+current data. Corrected the tests, not the prompt. An eval you can edit when it
+disagrees with you is only useful if you're strict about why: changed
+expectations only where the answer was better for the user, fixed the prompt
+where it wasn't.
+
+
+## Phase 7.5 — 1000-stock dataset. (DONE)
+
+Universe taken from the Russell 1000 via a published ETF holdings file, extracted
+by scripts/extract-tickers.mjs: skips the fund preamble by finding the header row
+rather than counting lines, keeps only Equity rows (dropping cash and
+derivatives), converts "BRK B" to "BRK.B", and drops duplicate share classes so
+one company appears once. Ordered biggest first, so an interrupted run has
+already saved the companies that matter.
+
+Real-world data changes surfaced as skipped symbols rather than crashes: SQ → XYZ
+(Block's ticker change), MMC → MRSH (Marsh McLennan's rebrand), and HOLX, which
+stopped quoting after being taken private and was removed from the dataset.
+
+Split the scripts by cadence: build-stocks fetches sectors once, refresh-prices
+updates only prices and resumes by timestamp rather than by presence, because a
+refresh must revisit stocks a build would skip.
+
+
+## Phase 7.5 — Recording our own price history. (DONE)
+
+Finnhub moved historical candles to paid tiers, so charts have no free data
+source. Rather than add a dependency, refresh-prices now appends each day's close
+to history.json from data it already fetches: one entry per stock per day, stored
+as [date, close] pairs rather than objects to keep the file small, capped at 400
+trading days. Re-running on the same day overwrites that day rather than adding a
+second entry, and the date comes from the trade timestamp, not the run time.
+
+Costs nothing extra and compounds daily. A one-time backfill from a second free
+API (Twelve Data, 800 requests/day) would fill in the past if charts need it
+sooner.
+
+
+## Phase 8.6 — Live prices. (DONE)
+
+Finnhub's WebSocket streams real-time US trades on the free tier, so the ~30
+symbols on screen (movers + watchlist) tick live. Trades arrive many times a
+second, so they're buffered in a ref — which never triggers a render — and
+flushed to state once a second: the network rate no longer drives the render
+rate. Cleanup unsubscribes, closes the socket and clears both timers, which
+matters more than usual because Finnhub allows one connection per key and a
+leaked socket would block the next one.
+
+liveQuote derives yesterday's close from the stored snapshot (price ÷ (1 + pct/100))
+so a live price can be measured against it, including flipping a gain into a loss
+mid-day. Pure and unit-tested.
+
+The constraint: the socket needs its token in the URL, so a key must be public,
+and only one viewer can stream at a time. Considered a second free account for an
+isolated streaming key, but that works around a plan limit and the free tier is
+personal-use only, so kept one key behind a separate variable name
+(VITE_FINNHUB_STREAM_KEY) and added a fallback instead: api/live fetches the same
+symbols server-side and is cached at the edge for 60 seconds, so 1 visitor and
+500 cost the same. First viewer streams, everyone else refreshes each minute,
+nobody sees a broken page. Three states, three honest labels: "Live prices",
+"Prices update every minute", "Prices as of…".
+
+The real fix is a server holding the single socket and fanning out to viewers,
+which removes the public key entirely. That needs an always-on process, so I'd
+add it alongside alerts rather than for live prices alone. The transport sits
+behind a hook returning { prices, status }, so swapping it is one file.
+
+
+## Phase 9 — Server routes before deploy. (DONE)
+
+The Vite dev proxy only exists locally, so search would have been broken in
+production. Added api/symbols and api/quote using the server-side key, which also
+took the last Finnhub key out of the browser bundle. Both set Cache-Control with
+s-maxage so Vercel's CDN serves repeat visitors without the function running or
+Finnhub being called — edge caching is what makes a free tier survive traffic.
+api/symbols also trims the response to the two fields the app uses, halving the
+payload across 31k rows.
+
+Deleted dead code found on the way: Landing, QuoteCard and useQuote were
+unreachable since the landing page merged into the watchlist. Unused modules
+never ship, so it wasn't a security issue, but a reader browsing the repo would
+have seen a hook with an exposed key and no way to know it was unreachable.
+
+npm run build caught eight type errors the dev server tolerated, because dev uses
+esbuild (which strips types without checking them) while the build runs tsc.
+
+
+## Phase 8.5 — Design, continued. (DONE)
+
+Replaced the "soon" tabs with clickable example questions: a Biggest Movers tab
+would only have duplicated a question the app already answers, so it became a
+prompt instead. Cutting a feature that the natural-language input already covered
+was the right call; placeholder tabs on a live site read as unfinished.
+
+Added "Today's biggest tickers" (gainers and losers side by side) computed from
+the dataset with no extra API calls. Moved the explanation from the top of the
+page into a side panel next to the list, so it sits beside the row that opened it
+and the list never jumps; the panel is also where a price chart will go. Rows
+became real buttons inside list items with aria-setsize/aria-posinset, which
+keeps the virtualization accessibility story and fixes the keyboard gap from
+Phase 8. Escape closes the panel and focus moves into it on open.
+
+Capped the layout width so the app doesn't stretch on large screens, widened the
+rail to 320px, and darkened the secondary text token to meet contrast on both
+backgrounds. Answers fade and rise in (280ms), keyed on the answer text so the
+animation replays per answer, with prefers-reduced-motion respected.
+
+NOT DONE: loading skeleton, phone layout pass, Lighthouse/axe re-run after the
+row and layout changes.
+
 ## Open TODOs / deferred
 
 - **Scroll affordance:** the virtualized list is scrollable but gives no visual cue
