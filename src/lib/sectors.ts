@@ -29,3 +29,6 @@ for (const key of SECTOR_KEYS) {
 export function sectorOf(industry: string): SectorKey | undefined {
     return INDUSTRY_TO_SECTOR.get(industry);
 }
+
+// Every Finnhub industry label we know about, derived from the groups above
+export const INDUSTRIES = SECTOR_KEYS.flatMap((key) => [...SECTORS[key].industries]);

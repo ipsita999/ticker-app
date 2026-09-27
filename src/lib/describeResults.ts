@@ -114,3 +114,25 @@ export function describeRank(options: RankOptions, results: Stock[]): string {
   return `Here are today's ${n} biggest ${kind}movers, up or down. ` +
     `${name} moved the most, ${dirOf(top)} ${pctOf(top)}.`;
 }
+
+export function describeCategory(label: string, note: string | undefined, results: Stock[]): string {
+  const lead = note ? `${note} ` : '';
+
+  if (results.length === 0) {
+    return `${lead}I couldn't look up any listed ${label} companies. ` +
+      'Try naming a company, or ask about a sector like energy or healthcare.';
+  }
+
+  if (results.length === 1) return `${lead}${describeLookup(results[0])}`;
+
+  const up = results.filter((s) => s.changePercent > 0).length;
+  const down = results.filter((s) => s.changePercent < 0).length;
+  const mood =
+    up > down ? `${up} of the ${results.length} are up today` :
+    down > up ? `${down} of the ${results.length} are down today` :
+    'they\'re split today';
+
+  const top = results[0];
+  return `${lead}Here are ${results.length} ${label} companies I could look up, and ${mood}. ` +
+    `${cleanName(top.name)} leads, ${dirOf(top)} ${pctOf(top)}.`;
+}

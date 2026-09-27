@@ -1,4 +1,4 @@
-import { describeRank, describeLookup } from './describeResults';
+import { describeRank, describeLookup, describeCategory} from './describeResults';
 import type { Stock } from '../types';
 
 const make = (symbol: string, name: string, changePercent: number, marketCap = 0): Stock => ({
@@ -46,4 +46,19 @@ describe('describeLookup', () => {
         );
     });
 
+});
+
+describe('describeCategory', () => {
+  it('leads with the note, then how the group is doing', () => {
+    const results = [make('NEM', 'Newmont Corp', 3.2), make('AEM', 'Agnico Eagle Mines', -1.1)];
+    expect(describeCategory('gold mining', 'Gold mining isn\'t a sector in my data.', results)).toBe(
+      "Gold mining isn't a sector in my data. Here are 2 gold mining companies I could look up, and they're split today. Newmont leads, up 3.20%."
+    );
+  });
+
+  it('suggests what to try when nothing resolved', () => {
+    expect(describeCategory('jewelry', undefined, [])).toBe(
+      "I couldn't look up any listed jewelry companies. Try naming a company, or ask about a sector like energy or healthcare."
+    );
+  });
 });

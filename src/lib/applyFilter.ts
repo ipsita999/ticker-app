@@ -3,14 +3,16 @@ import { sectorOf, type SectorKey } from './sectors';
 
 export interface StockFilter {
   sector?: SectorKey;
+  industry?: string;    // an exact Finnhub label, e.g. "Semiconductors"
   direction?: 'up' | 'down';
-  threshold?: number; // percent, as a positive number: "down 5%" → 5
+  threshold?: number;
 }
 
 export function applyFilter(stocks: Stock[], filter: StockFilter): Stock[] {
-  const { sector, direction, threshold } = filter;
+  const { sector, industry, direction, threshold } = filter;
 
   const matches = stocks.filter((s) => {
+    if (industry && s.sector !== industry) return false;
     if (sector && sectorOf(s.sector) !== sector) return false;
     const change = s.changePercent;
     if (direction === 'up' && change <= 0) return false;

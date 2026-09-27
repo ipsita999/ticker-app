@@ -14,18 +14,14 @@ export function useSymbols(): SymbolsState {
 
         async function load() {
             try {
-                const key = import.meta.env.VITE_FINNHUB_KEY;
-                const res = await fetch(
-                    `/finnhub/api/v1/stock/symbol?exchange=US&token=${key}`,
-                    {signal: controller.signal }
-                );
+                const res = await fetch('/api/symbols', { signal: controller.signal });
                 if (!res.ok) throw new Error(`Request failed: ${res.status}`);
 
                 const data: StockSymbol[] = await res.json();
-                setState( { status: 'success', data: data});
+                setState( { status: 'success', data});
             } catch (err) {
                 if (err instanceof Error && err.name === 'AbortError') return;
-                setState({ status: 'error', message: " could not load symbols"})
+                setState({ status: 'error', message: "could not load symbols"})
             }
         }
         load();

@@ -7,12 +7,14 @@ import { callInterpret } from '../lib/callInterpret';
 import stocksData from '../data/stocks.json';
 import { applyFilter } from '../lib/applyFilter';
 import { rankStocks } from '../lib/rankStocks';
-import { describeResults, describeRank, describeLookup } from '../lib/describeResults';
+import { describeResults, describeRank, describeLookup, describeCategory, cleanName } from '../lib/describeResults';
 import { fetchLiveStock } from '../lib/fetchLiveStock';
-import { formatPrice } from '../lib/format';
 import { Movers } from './Movers';
-import { Change } from './Change';
+import { useLiveTrades } from '../hooks/useLiveTrades';
 import type { StockSymbol, Stock, AskRequest } from '../types';
+import { liveQuote } from '../lib/live';
+import { LivePrice } from './LivePrice';
+import { StockPanel } from './StockPanel';
 
 const WATCHLIST = [
     'AAPL', 'MSFT', 'NVDA', 'AMZN', 'GOOGL', 'META', 'TSLA', 'NFLX',
@@ -29,7 +31,9 @@ const GAINERS = rankStocks(STOCKS, { metric: 'changePercent', direction: 'up', l
     .filter((s) => s.changePercent > 0);
 const LOSERS = rankStocks(STOCKS, { metric: 'changePercent', direction: 'down', limit: 5 })
     .filter((s) => s.changePercent < 0);
-
+// The only symbols we stream live: one socket, ten tickers
+// Stream the symbols that are actually on screen: movers + watchlist
+const LIVE_SYMBOLS = [...new Set([...GAINERS.map((s) => s.symbol), ...LOSERS.map((s) => s.symbol), ...WATCHLIST])];
 // "Prices as of Sep 18, 11:05 PM": the newest timestamp in the dataset
 const newest = Math.max(...STOCKS.map((s) => Date.parse(s.lastUpdated) || 0));
 const AS_OF = newest > 0
@@ -49,8 +53,11 @@ type Row = { symbol: string; name: string; stock?: Stock };
 // The app's reply to a question: a sentence plus the stocks it refers to
 type Answer = { text: string; stocks: Stock[]; followUp?: string };
 
-function toRow(symbol: string, name: string): Row {
-    return { symbol, name, stock: STOCK_BY_SYMBOL.get(symbol) };
+function toRow(symbol: string, fallbackName: string): Row {
+    const stock = STOCK_BY_SYMBOL.get(symbol);
+    // Tracked stocks have a proper name from the company profile;
+    // anything else keeps the raw uppercase name from the listings file
+    return { symbol, name: stock ? cleanName(stock.name) : fallbackName, stock };
 }
 
 export function SymbolTable({ asked }: { asked: AskRequest | null }) {
@@ -67,6 +74,7 @@ export function SymbolTable({ asked }: { asked: AskRequest | null }) {
     const [explaining, setExplaining] = useState(false);
 
     const symbols = state.status === 'success' ? state.data : [];
+    const live = useLiveTrades(LIVE_SYMBOLS);
 
     const filtered = useMemo((): Row[] => {
         // An answered question wins: show the stocks the answer refers to
@@ -147,6 +155,28 @@ export function SymbolTable({ asked }: { asked: AskRequest | null }) {
         explainSymbol(symbol); // open "Why X is moving" automatically
     }
 
+    // The model names the companies; we verify every ticker before trusting it
+    async function answerCategory(label: string, note: string | undefined, tickers: string[]) {
+        const wanted = tickers.slice(0, 6);   // cap the API calls
+
+        // All lookups run at once rather than one after another
+        const resolved = await Promise.all(
+            wanted.map(async (symbol) => {
+                const tracked = STOCK_BY_SYMBOL.get(symbol);
+                if (tracked) return tracked;
+                const listed = symbols.find((s) => s.symbol === symbol);
+                if (!listed) return null;     // the model invented a ticker: drop it
+                return fetchLiveStock(symbol, listed.description);
+            })
+        );
+
+        const stocks = resolved
+            .filter((s): s is Stock => s !== null)
+            .sort((a, b) => b.changePercent - a.changePercent);
+
+        setAnswer({ text: describeCategory(label, note, stocks), stocks });
+    }
+
     // `text` is passed when the question comes from the sidebar,
     // because the query state hasn't updated yet at that moment
     async function handleSubmit(text?: string) {
@@ -181,6 +211,9 @@ export function SymbolTable({ asked }: { asked: AskRequest | null }) {
                 break;
             case 'knowledge':
                 setAnswer({ text: intent.answer, stocks: [], followUp: intent.followUp });
+                break;
+            case 'category':
+                await answerCategory(intent.label, intent.note, intent.symbols);
                 break;
             case 'refuse':
                 if (intent.symbol) {
@@ -248,138 +281,145 @@ export function SymbolTable({ asked }: { asked: AskRequest | null }) {
     const listHeight = Math.min(filtered.length * ROW_HEIGHT, MAX_LIST_HEIGHT);
     const showFade = filtered.length * ROW_HEIGHT > MAX_LIST_HEIGHT;
 
+    // The stock whose panel is open: tracked, or fetched by the current answer
+    const selectedStock = selected
+        ? STOCK_BY_SYMBOL.get(selected)
+        ?? answer?.stocks.find((s) => s.symbol === selected)
+        ?? null
+        : null;
+    const selectedQuote = selectedStock
+        ? { ...selectedStock, ...liveQuote(selectedStock, live.prices[selected!]) }
+        : null;
+
     return (
-        <main className="content">
-            <div className="content-head">
-                <h1 className="content-h1">Ask the market a question.</h1>
-                <p className="content-sub">Plain English. No filters to learn.</p>
-            </div>
-
-            <div className="ask-bar">
-                <svg className="ask-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" />
-                    <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                </svg>
-                <label htmlFor="ask" className="sr-only">Ask a question or search for a stock</label>
-                <input
-                    id="ask"
-                    type="text"
-                    className="ask-input"
-                    placeholder="Which tech stocks fell today?"
-                    value={query}
-                    onChange={(e) => {
-                        // Typing again goes back to normal search
-                        setUrlState({ q: e.target.value });
-                        setAnswer(null);
-                    }}
-                    onKeyDown={(e) => {
-                        if (e.key === 'Enter') handleSubmit();
-                    }}
-                />
-                <button type="button" className="ask-button" onClick={() => handleSubmit()}>
-                    Ask
-                </button>
-            </div>
-
-            {interpreting && <p className="thinking">Thinking…</p>}
-
-            {answer && (
-                <div className="answer">
-                    <div className="answer-body">
-                        <p className="answer-text" aria-live="polite">{answer.text}</p>
-                        {answer.followUp && (
-                            <button type="button" className="follow-up" onClick={() => ask(answer.followUp!)}>
-                                {answer.followUp}
-                            </button>
-                        )}
-                    </div>
-                    <button type="button" className="text-btn" onClick={clearAll}>Clear</button>
+        <>
+            <main className="content">
+                <div className="content-head">
+                    <h1 className="content-h1">Ask the market a question.</h1>
+                    <p className="content-sub">Plain English. No filters to learn.</p>
                 </div>
-            )}
 
-            {selected && (
-                <div className="explain-panel">
-                    <div className="explain-head">
-                        <strong>Why {selected} is moving</strong>
-                        <button type="button" className="text-btn" onClick={() => setSelected(null)}>Close</button>
-                    </div>
-                    <p aria-live="polite" translate="no" className="explain-body">
-                        {explaining && explanation === '' ? 'Thinking…' : explanation}
-                        {explaining && explanation !== '' && <span aria-hidden="true">▌</span>}
-                    </p>
+                <div className="ask-bar">
+                    <svg className="ask-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" />
+                        <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    </svg>
+                    <label htmlFor="ask" className="sr-only">Ask a question or search for a stock</label>
+                    <input
+                        id="ask"
+                        type="text"
+                        className="ask-input"
+                        placeholder="Which tech stocks fell today?"
+                        value={query}
+                        onChange={(e) => {
+                            // Typing again goes back to normal search
+                            setUrlState({ q: e.target.value });
+                            setAnswer(null);
+                        }}
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter') handleSubmit();
+                        }}
+                    />
+                    <button type="button" className="ask-button" onClick={() => handleSubmit()}>
+                        Ask
+                    </button>
                 </div>
-            )}
 
-            {onLanding && (
-                <Movers gainers={GAINERS} losers={LOSERS} asOf={AS_OF} onSelect={explainSymbol} />
-            )}
+                {interpreting && <p className="thinking">Thinking…</p>}
 
-            <section className="section">
-                {onLanding && (
-                    <div className="section-head">
-                        <h2 className="section-title">Watchlist</h2>
-                        <span className="section-meta">Click any stock to see why it's moving</span>
-                    </div>
-                )}
-                {!answer && !onLanding && (
-                    <p className="results-count">
-                        {`${filtered.length.toLocaleString()} ${filtered.length === 1 ? 'result' : 'results'}`}
-                    </p>
-                )}
-
-                {filtered.length > 0 && (
-                    <div className="list-wrap">
-                        <div
-                            ref={parentRef}
-                            className="symbol-list"
-                            role="list"
-                            aria-label="Stocks"
-                            style={{ height: listHeight }}
-                        >
-                            <div style={{ height: virtualizer.getTotalSize(), position: 'relative' }}>
-                                {virtualizer.getVirtualItems().map((virtualRow) => {
-                                    const s = filtered[virtualRow.index];
-                                    return (
-                                        <div
-                                            key={s.symbol}
-                                            role="listitem"
-                                            aria-setsize={filtered.length}
-                                            aria-posinset={virtualRow.index + 1}
-                                            style={{
-                                                position: 'absolute',
-                                                top: 0,
-                                                left: 0,
-                                                width: '100%',
-                                                height: virtualRow.size,
-                                                transform: `translateY(${virtualRow.start}px)`,
-                                            }}
-                                        >
-                                            <button
-                                                type="button"
-                                                className="symbol-row"
-                                                onClick={() => explainSymbol(s.symbol)}
-                                            >
-                                                <span className="symbol-ticker">{s.symbol}</span>
-                                                <span className="symbol-name">{s.name}</span>
-                                                {s.stock && (
-                                                    <span className="symbol-quote num">
-                                                        <span className="symbol-price">{formatPrice(s.stock.price)}</span>
-                                                        <Change value={s.stock.changePercent} />
-                                                    </span>
-                                                )}
-                                                <svg className="symbol-chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                                                    <polyline points="6,3 11,8 6,13" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                                                </svg>
-                                            </button>
-                                        </div>
-                                    );
-                                })}
-                            </div>
+                {answer && (
+                    <div className="answer">
+                        <div className="answer-body">
+                            <p className="answer-text" aria-live="polite" key={answer.text}>{answer.text}</p>
+                            {answer.followUp && (
+                                <button type="button" className="follow-up" onClick={() => ask(answer.followUp!)}>
+                                    {answer.followUp}
+                                </button>
+                            )}
                         </div>
-                        {showFade && <div className="list-fade" aria-hidden="true" />}
+                        <button type="button" className="text-btn" onClick={clearAll}>Clear</button>
                     </div>
                 )}
-            </section>
-        </main>
+
+
+
+                {onLanding && (
+                    <Movers gainers={GAINERS} losers={LOSERS} asOf={AS_OF} live={live} onSelect={explainSymbol} />
+                )}
+
+                <section className="section">
+                    {onLanding && (
+                        <div className="section-head">
+                            <h2 className="section-title">Watchlist</h2>
+                            <span className="section-meta">Click any stock to see why it's moving</span>
+                        </div>
+                    )}
+                    {!answer && !onLanding && !interpreting && (
+                        <p className="results-count">
+                            {`${filtered.length.toLocaleString()} ${filtered.length === 1 ? 'result' : 'results'}`}
+                        </p>
+                    )}
+
+                    {filtered.length > 0 && (
+                        <div className="list-wrap">
+                            <div
+                                ref={parentRef}
+                                className="symbol-list"
+                                role="list"
+                                aria-label="Stocks"
+                                style={{ height: listHeight }}
+                            >
+                                <div style={{ height: virtualizer.getTotalSize(), position: 'relative' }}>
+                                    {virtualizer.getVirtualItems().map((virtualRow) => {
+                                        const s = filtered[virtualRow.index];
+                                        const quote = s.stock ? liveQuote(s.stock, live.prices[s.symbol]) : null;
+
+                                        return (
+                                            <div
+                                                key={s.symbol}
+                                                role="listitem"
+                                                aria-setsize={filtered.length}
+                                                aria-posinset={virtualRow.index + 1}
+                                                style={{
+                                                    position: 'absolute',
+                                                    top: 0,
+                                                    left: 0,
+                                                    width: '100%',
+                                                    height: virtualRow.size,
+                                                    transform: `translateY(${virtualRow.start}px)`,
+                                                }}
+                                            >
+                                                <button
+                                                    type="button"
+                                                    className={s.symbol === selected ? 'symbol-row symbol-row-selected' : 'symbol-row'}
+                                                    onClick={() => explainSymbol(s.symbol)}
+                                                >
+                                                    <span className="symbol-ticker">{s.symbol}</span>
+                                                    <span className="symbol-name">{s.name}</span>
+                                                    {quote && <LivePrice price={quote.price} changePercent={quote.changePercent} />}
+                                                    <svg className="symbol-chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                                                        <polyline points="6,3 11,8 6,13" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                            {showFade && <div className="list-fade" aria-hidden="true" />}
+                        </div>
+                    )}
+                </section>
+            </main>
+            {selected && (
+                <StockPanel
+                    symbol={selected}
+                    stock={selectedQuote}
+                    explanation={explanation}
+                    explaining={explaining}
+                    onClose={() => setSelected(null)}
+                />
+            )}
+        </>
     );
 }
