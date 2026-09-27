@@ -15,6 +15,7 @@ import type { StockSymbol, Stock, AskRequest } from '../types';
 import { liveQuote } from '../lib/live';
 import { LivePrice } from './LivePrice';
 import { StockPanel } from './StockPanel';
+import { EXAMPLE_CHIPS } from '../lib/exampleQueries';
 
 const WATCHLIST = [
     'AAPL', 'MSFT', 'NVDA', 'AMZN', 'GOOGL', 'META', 'TSLA', 'NFLX',
@@ -324,6 +325,15 @@ export function SymbolTable({ asked }: { asked: AskRequest | null }) {
                         Ask
                     </button>
                 </div>
+                {onLanding && (
+                    <div className="mobile-examples">
+                        {EXAMPLE_CHIPS.map((c) => (
+                            <button key={c.query} type="button" className="mobile-chip" onClick={() => ask(c.query)}>
+                                {c.label}
+                            </button>
+                        ))}
+                    </div>
+                )}
 
                 {interpreting && <p className="thinking">Thinking…</p>}
 
@@ -354,7 +364,7 @@ export function SymbolTable({ asked }: { asked: AskRequest | null }) {
                             <span className="section-meta">Click any stock to see why it's moving</span>
                         </div>
                     )}
-                    {!answer && !onLanding && !interpreting && (
+                    {!answer && !onLanding && !interpreting && filtered.length > 0 && (
                         <p className="results-count">
                             {`${filtered.length.toLocaleString()} ${filtered.length === 1 ? 'result' : 'results'}`}
                         </p>
@@ -410,7 +420,7 @@ export function SymbolTable({ asked }: { asked: AskRequest | null }) {
                         </div>
                     )}
                 </section>
-                            <p className="content-disclaimer">Informational only. Not investment advice.</p>
+                <p className="content-disclaimer">Informational only. Not investment advice.</p>
             </main>
             {selected && (
                 <StockPanel
