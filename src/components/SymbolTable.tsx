@@ -196,6 +196,8 @@ export function SymbolTable({ asked }: { asked: AskRequest | null }) {
 
         // The model classified the question; deterministic code answers it
         const intent = result.intent;
+                console.log('intent:', intent);
+
         switch (intent.intent) {
             case 'filter': {
                 const stocks = applyFilter(STOCKS, intent);
